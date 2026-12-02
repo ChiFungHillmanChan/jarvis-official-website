@@ -87,7 +87,7 @@ describe("WaitlistForm honeypot", () => {
       painPoint: "",
       privacyAccepted: true,
       termsAccepted: true,
-      privacyVersion: "2026-11-11",
+      privacyVersion: "2026-12-02",
       termsVersion: "2026-09-24",
       locale: "en",
     });
