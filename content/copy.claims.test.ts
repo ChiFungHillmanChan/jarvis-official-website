@@ -252,7 +252,9 @@ describe("privacy policy: kept voice recordings (desktop 0.5.9)", () => {
 describe("privacy policy: JARVIS AI, the hosted AI service", () => {
   // The proxy (infra/lambda/ai-proxy in the desktop repo) passes requests to
   // Bedrock in Tokyo and keeps usage metadata only; its logs carry no content.
-  // AWS's own retention for abuse prevention is not ours to deny.
+  // AWS's own retention for abuse prevention is not ours to deny. Periods match
+  // the code: usage rows expire after 400 days (store.ts USAGE_TTL_DAYS), the
+  // proxy log group keeps 30 days, and period, credit and payment rows have no TTL.
   it.each([
     {
       locale: "en", page: en.privacy,
@@ -264,6 +266,9 @@ describe("privacy policy: JARVIS AI, the hosted AI service", () => {
       stripe: /paid through Stripe[^.]*\. Stripe collects your card/,
       byok: /go directly from your Mac to that provider[^.]*do not pass through our server/,
       gmail: /Gmail content only to AI services[^:]*: JARVIS AI, OpenAI/,
+      usageTtl: /usage record of each request is deleted automatically 400 days/,
+      proxyLogs: /request logs[^.]*with no content, and are deleted after 30 days/,
+      noExpiry: /payment records, your credit balance[^:]*usage totals for each billing period have no automatic expiry/,
     },
     {
       locale: "zh-HK", page: zhHk.privacy,
@@ -275,10 +280,13 @@ describe("privacy policy: JARVIS AI, the hosted AI service", () => {
       stripe: /經 Stripe 付款。Stripe 按其私隱政策收集/,
       byok: /由你的 Mac 直接傳送至該供應商[^。]*不會經過我們的伺服器/,
       gmail: /Gmail 內容傳送至[^：]*：JARVIS AI、OpenAI/,
+      usageTtl: /每項請求的用量紀錄會在請求後 400 日（約 13 個月）自動刪除/,
+      proxyLogs: /請求紀錄[^。]*不含任何內容，並會在 30 日後刪除/,
+      noExpiry: /付款紀錄、你的額度結餘[^：]*用量總計，均沒有自動刪除期限/,
     },
-  ])("says where requests go, what is kept and what AWS may keep ($locale)", ({ page, route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, gmail }) => {
+  ])("says where requests go, what is kept and what AWS may keep ($locale)", ({ page, route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, gmail, usageTtl, proxyLogs, noExpiry }) => {
     const body = sectionBody(page, "jarvis-ai");
-    for (const claim of [route, noContent, usageOnly, notE2e, awsRetention, stripe, byok]) expect(body).toMatch(claim);
+    for (const claim of [route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, usageTtl, proxyLogs, noExpiry]) expect(body).toMatch(claim);
     expect(sectionBody(page, "google-limited-use")).toMatch(gmail);
   });
 
