@@ -269,6 +269,10 @@ describe("privacy policy: JARVIS AI, the hosted AI service", () => {
       usageTtl: /usage record of each request is deleted automatically 400 days/,
       proxyLogs: /request logs[^.]*with no content, and are deleted after 30 days/,
       noExpiry: /payment records, your credit balance[^:]*usage totals for each billing period have no automatic expiry/,
+      account: /Amazon Cognito, an AWS service, in Singapore: Cognito checks your password, and we never see it/,
+      google: /Google gives us your email address, whether it is verified and your first name/,
+      accessRequest: /ask in the app for access to JARVIS AI[^.]*email with your account email address and account identifier/,
+      stripeShare: /we send Stripe your account email address and account identifier/,
     },
     {
       locale: "zh-HK", page: zhHk.privacy,
@@ -283,10 +287,15 @@ describe("privacy policy: JARVIS AI, the hosted AI service", () => {
       usageTtl: /每項請求的用量紀錄會在請求後 400 日（約 13 個月）自動刪除/,
       proxyLogs: /請求紀錄[^。]*不含任何內容，並會在 30 日後刪除/,
       noExpiry: /付款紀錄、你的額度結餘[^：]*用量總計，均沒有自動刪除期限/,
+      account: /新加坡的 AWS 服務 Amazon Cognito 處理：密碼由 Cognito 核對，我們不會看到你的密碼/,
+      google: /Google 會向我們提供你的電郵地址、該地址是否已驗證，以及你的名字/,
+      accessRequest: /申請使用 JARVIS AI[^。]*你的帳戶電郵地址及帳戶識別碼/,
+      stripeShare: /把你的帳戶電郵地址及帳戶識別碼傳送至 Stripe/,
     },
-  ])("says where requests go, what is kept and what AWS may keep ($locale)", ({ page, route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, gmail, usageTtl, proxyLogs, noExpiry }) => {
+  ])("says where requests go, what is kept and what AWS may keep ($locale)", ({ page, route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, gmail, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare }) => {
     const body = sectionBody(page, "jarvis-ai");
-    for (const claim of [route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, usageTtl, proxyLogs, noExpiry]) expect(body).toMatch(claim);
+    for (const claim of [route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare]) expect(body).toMatch(claim);
+    expect(body).not.toMatch(/size of the request|請求大小/);
     expect(sectionBody(page, "google-limited-use")).toMatch(gmail);
   });
 
