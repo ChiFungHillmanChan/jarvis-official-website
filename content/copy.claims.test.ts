@@ -249,6 +249,67 @@ describe("privacy policy: kept voice recordings (desktop 0.5.9)", () => {
   });
 });
 
+describe("privacy policy: JARVIS AI, the hosted AI service", () => {
+  // The proxy (infra/lambda/ai-proxy in the desktop repo) passes requests to
+  // Bedrock in Tokyo and keeps usage metadata only; its logs carry no content.
+  // AWS's own retention for abuse prevention is not ours to deny. Periods match
+  // the code: usage rows expire after 400 days (store.ts USAGE_TTL_DAYS), the
+  // proxy log group keeps 30 days, and period, credit and payment rows have no TTL.
+  it.each([
+    {
+      locale: "en", page: en.privacy,
+      route: /our server, which runs on Amazon Web Services \(AWS\) in Singapore[^.]*\. Our server[^.]*Amazon Bedrock[^.]*in Tokyo, Japan/,
+      noContent: /We do not store, log or read the content of JARVIS AI requests or answers, and we do not use it to train AI models/,
+      usageOnly: /For each request we keep usage information only/,
+      notE2e: /not end-to-end encrypted/,
+      awsRetention: /AWS may keep inputs and outputs for a limited period for safety and abuse prevention/,
+      stripe: /paid through Stripe[^.]*\. Stripe collects your card/,
+      byok: /go directly from your Mac to that provider[^.]*do not pass through our server/,
+      gmail: /Gmail content only to AI services[^:]*: JARVIS AI, OpenAI/,
+      usageTtl: /usage record of each request is deleted automatically 400 days/,
+      proxyLogs: /request logs[^.]*with no content, and are deleted after 30 days/,
+      noExpiry: /payment records, your credit balance[^:]*usage totals for each billing period have no automatic expiry/,
+      account: /Amazon Cognito, an AWS service, in Singapore: Cognito checks your password, and we never see it/,
+      google: /Google gives us your email address, whether it is verified and your first name/,
+      accessRequest: /ask in the app for access to JARVIS AI[^.]*email with your account email address and account identifier/,
+      stripeShare: /we send Stripe your account email address and account identifier/,
+      kept: /Cognito keeps your Google account identifier[^]*once you start a payment, a copy of your account email address, your Stripe customer reference and details of each checkout, such as the plan, price option, trial length, language, any promotion code and the Stripe session reference/,
+      topup: /our records hold no card details[^]*For each credit purchase, they include the amount paid, the exchange rate and the credit it bought, the purchase and expiry dates, the credit left, and Stripe’s checkout and payment references\. Refunds and disputes are recorded/,
+    },
+    {
+      locale: "zh-HK", page: zhHk.privacy,
+      route: /伺服器在 Amazon Web Services（AWS）新加坡區域運行[^。]*。伺服器[^。]*日本東京的 AWS 服務 Amazon Bedrock/,
+      noContent: /我們不會儲存、記錄或查閱 JARVIS AI 請求及回覆的內容，亦不會以其訓練 AI 模型/,
+      usageOnly: /每項請求我們只保留用量資料/,
+      notE2e: /並非端對端加密/,
+      awsRetention: /AWS 可能為安全及防止濫用，在有限期間內保留輸入及輸出內容/,
+      stripe: /經 Stripe 付款。Stripe 按其私隱政策收集/,
+      byok: /由你的 Mac 直接傳送至該供應商[^。]*不會經過我們的伺服器/,
+      gmail: /Gmail 內容傳送至[^：]*：JARVIS AI、OpenAI/,
+      usageTtl: /每項請求的用量紀錄會在請求後 400 日（約 13 個月）自動刪除/,
+      proxyLogs: /請求紀錄[^。]*不含任何內容，並會在 30 日後刪除/,
+      noExpiry: /付款紀錄、你的額度結餘[^：]*用量總計，均沒有自動刪除期限/,
+      account: /新加坡的 AWS 服務 Amazon Cognito 處理：密碼由 Cognito 核對，我們不會看到你的密碼/,
+      google: /Google 會向我們提供你的電郵地址、該地址是否已驗證，以及你的名字/,
+      accessRequest: /申請使用 JARVIS AI[^。]*你的帳戶電郵地址及帳戶識別碼/,
+      stripeShare: /把你的帳戶電郵地址及帳戶識別碼傳送至 Stripe/,
+      kept: /Cognito 亦會保存你的 Google 帳戶識別碼[^]*你帳戶電郵地址的副本、Stripe 客戶參考編號，以及每次付款的詳情，例如方案、價格選項、試用期長度、語言、任何優惠碼及 Stripe 付款工作階段參考編號/,
+      topup: /紀錄中亦不包括任何卡資料[^]*每次購買額度，包括已付金額、所用匯率及所購得的額度、購買及到期日期、剩餘額度，以及 Stripe 的付款工作階段及付款參考編號。退款及爭議會連同/,
+    },
+  ])("says where requests go, what is kept and what AWS may keep ($locale)", ({ page, route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, gmail, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare, kept, topup }) => {
+    const body = sectionBody(page, "jarvis-ai");
+    for (const claim of [route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare, kept, topup]) expect(body).toMatch(claim);
+    expect(body).not.toMatch(/size of the request|請求大小/);
+    expect(sectionBody(page, "google-limited-use")).toMatch(gmail);
+  });
+
+  it("keeps prices and credit amounts out of the JARVIS AI section", () => {
+    for (const page of [en.privacy, zhHk.privacy]) {
+      expect(sectionBody(page, "jarvis-ai")).not.toMatch(/HK\$|US\$|\$\d/);
+    }
+  });
+});
+
 describe("voice setup copy matches the on-Mac speech model", () => {
   // Whisper base, used when Gemini is not the chosen AI, has no Cantonese
   // language slot: in 0.5.6 the 廣東話 setting turned Cantonese speech into
