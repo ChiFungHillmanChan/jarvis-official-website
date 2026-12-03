@@ -273,7 +273,8 @@ describe("privacy policy: JARVIS AI, the hosted AI service", () => {
       google: /Google gives us your email address, whether it is verified and your first name/,
       accessRequest: /ask in the app for access to JARVIS AI[^.]*email with your account email address and account identifier/,
       stripeShare: /we send Stripe your account email address and account identifier/,
-      kept: /Cognito keeps your Google account identifier[^]*once you start a payment, a copy of your account email address, your Stripe customer reference, and the plan, price option, language and any promotion code/,
+      kept: /Cognito keeps your Google account identifier[^]*once you start a payment, a copy of your account email address, your Stripe customer reference and details of each checkout, such as the plan, price option, trial length, language, any promotion code and the Stripe session reference/,
+      topup: /our records hold no card details[^]*For each credit purchase, they include the amount paid, the exchange rate and the credit it bought, the purchase and expiry dates, the credit left, and Stripe’s checkout and payment references\. Refunds and disputes are recorded/,
     },
     {
       locale: "zh-HK", page: zhHk.privacy,
@@ -292,11 +293,12 @@ describe("privacy policy: JARVIS AI, the hosted AI service", () => {
       google: /Google 會向我們提供你的電郵地址、該地址是否已驗證，以及你的名字/,
       accessRequest: /申請使用 JARVIS AI[^。]*你的帳戶電郵地址及帳戶識別碼/,
       stripeShare: /把你的帳戶電郵地址及帳戶識別碼傳送至 Stripe/,
-      kept: /Cognito 亦會保存你的 Google 帳戶識別碼[^]*你帳戶電郵地址的副本、Stripe 客戶參考編號，以及你在付款時選擇的方案、價格選項、語言及任何優惠碼/,
+      kept: /Cognito 亦會保存你的 Google 帳戶識別碼[^]*你帳戶電郵地址的副本、Stripe 客戶參考編號，以及每次付款的詳情，例如方案、價格選項、試用期長度、語言、任何優惠碼及 Stripe 付款工作階段參考編號/,
+      topup: /紀錄中亦不包括任何卡資料[^]*每次購買額度，包括已付金額、所用匯率及所購得的額度、購買及到期日期、剩餘額度，以及 Stripe 的付款工作階段及付款參考編號。退款及爭議會連同/,
     },
-  ])("says where requests go, what is kept and what AWS may keep ($locale)", ({ page, route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, gmail, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare, kept }) => {
+  ])("says where requests go, what is kept and what AWS may keep ($locale)", ({ page, route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, gmail, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare, kept, topup }) => {
     const body = sectionBody(page, "jarvis-ai");
-    for (const claim of [route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare, kept]) expect(body).toMatch(claim);
+    for (const claim of [route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare, kept, topup]) expect(body).toMatch(claim);
     expect(body).not.toMatch(/size of the request|請求大小/);
     expect(sectionBody(page, "google-limited-use")).toMatch(gmail);
   });
