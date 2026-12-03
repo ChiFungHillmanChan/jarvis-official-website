@@ -273,6 +273,7 @@ describe("privacy policy: JARVIS AI, the hosted AI service", () => {
       google: /Google gives us your email address, whether it is verified and your first name/,
       accessRequest: /ask in the app for access to JARVIS AI[^.]*email with your account email address and account identifier/,
       stripeShare: /we send Stripe your account email address and account identifier/,
+      kept: /Cognito keeps your Google account identifier[^]*once you start a payment, a copy of your account email address, your Stripe customer reference, and the plan, price option, language and any promotion code/,
     },
     {
       locale: "zh-HK", page: zhHk.privacy,
@@ -291,10 +292,11 @@ describe("privacy policy: JARVIS AI, the hosted AI service", () => {
       google: /Google 會向我們提供你的電郵地址、該地址是否已驗證，以及你的名字/,
       accessRequest: /申請使用 JARVIS AI[^。]*你的帳戶電郵地址及帳戶識別碼/,
       stripeShare: /把你的帳戶電郵地址及帳戶識別碼傳送至 Stripe/,
+      kept: /Cognito 亦會保存你的 Google 帳戶識別碼[^]*你帳戶電郵地址的副本、Stripe 客戶參考編號，以及你在付款時選擇的方案、價格選項、語言及任何優惠碼/,
     },
-  ])("says where requests go, what is kept and what AWS may keep ($locale)", ({ page, route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, gmail, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare }) => {
+  ])("says where requests go, what is kept and what AWS may keep ($locale)", ({ page, route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, gmail, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare, kept }) => {
     const body = sectionBody(page, "jarvis-ai");
-    for (const claim of [route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare]) expect(body).toMatch(claim);
+    for (const claim of [route, noContent, usageOnly, notE2e, awsRetention, stripe, byok, usageTtl, proxyLogs, noExpiry, account, google, accessRequest, stripeShare, kept]) expect(body).toMatch(claim);
     expect(body).not.toMatch(/size of the request|請求大小/);
     expect(sectionBody(page, "google-limited-use")).toMatch(gmail);
   });
