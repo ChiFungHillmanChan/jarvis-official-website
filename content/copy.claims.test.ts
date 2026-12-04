@@ -230,6 +230,31 @@ describe("marketing body copy carries no unsupported claims", () => {
   it.each(banned)("no page, component or content source matches $pattern ($reason)", ({ pattern }) => {
     expect(sources.filter((s) => pattern.test(s.text)).map((s) => s.path)).toEqual([]);
   });
+
+  // Desktop 1.0.0: the default Notion connection (official sign-in, Notion MCP)
+  // only searches and reads pages; notion.rs create_page_connected refuses to
+  // create on it. The card used to say "Search and create pages." The tree walk
+  // reads the card's name and description as separate strings, so check the
+  // card itself, and scan the sources for Notion next to a write verb.
+  it.each([
+    ["en", en.home, /search/i],
+    ["zh-HK", zhHk.home, /搜尋/],
+  ] as const)("the Notion card claims only search and read (%s)", (_locale, home, search) => {
+    const card = home.integrations.items.find((item) => item.name === "Notion");
+    expect(card).toBeDefined();
+    expect(card?.description).toMatch(search);
+    expect(card?.description).not.toMatch(/creat|writ|edit|updat|建立|新增|寫入|編輯|修改|更新/i);
+  });
+
+  it("no page, component or content source says JARVIS creates or edits Notion pages", () => {
+    const writesNotion = [
+      /Notion[^.\n]{0,40}\b(?:creat|writ|edit|updat)\w*|\b(?:creat|writ|edit|updat)\w*[^.\n]{0,30}\bNotion/i,
+      /Notion[^。，\n]{0,30}(?:建立|新增|寫入|編輯|修改)|(?:建立|新增|寫入|編輯|修改)[^。，\n]{0,20}Notion/,
+    ];
+    for (const pattern of writesNotion) {
+      expect(sources.filter((s) => pattern.test(s.text)).map((s) => s.path)).toEqual([]);
+    }
+  });
 });
 
 describe("privacy policy: kept voice recordings (desktop 0.5.9)", () => {
