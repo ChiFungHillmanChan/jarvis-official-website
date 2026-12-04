@@ -4,9 +4,9 @@ import robots from "./robots";
 import { siteUrl } from "@/lib/constants/site";
 
 describe("crawler entry points", () => {
-  it("lists exactly the twenty-four canonical public pages with reciprocal language alternatives", () => {
+  it("lists exactly the twenty-six canonical public pages with reciprocal language alternatives", () => {
     const entries = sitemap();
-    const paths = ["", "/product", "/demo", "/beta", "/how-it-works", "/get-started", "/company", "/contact", "/download", "/privacy", "/terms", "/security"];
+    const paths = ["", "/product", "/demo", "/pricing", "/beta", "/how-it-works", "/get-started", "/company", "/contact", "/download", "/privacy", "/terms", "/security"];
     const expected = ["en", "zh-HK"].flatMap((locale) => paths.map((path) => `${siteUrl}/${locale}${path}`));
     expect(entries.map((entry) => entry.url).sort()).toEqual(expected.sort());
     for (const path of paths) {

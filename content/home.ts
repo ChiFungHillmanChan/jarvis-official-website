@@ -138,7 +138,7 @@ export const enHome = {
       {
         question: "How do I join the beta, and what does it cost?",
         answer:
-          "Request beta access using our application form. We’ll contact you as onboarding places become available. The current beta download is free; paid plans have not been announced. Any usage charges from your chosen AI provider are separate.",
+          "Request beta access using our application form. We’ll contact you as onboarding places become available. JARVIS is free to download. Pro is a monthly plan that you upgrade to inside the app; the Pricing page lists what each plan includes. If you use your own API key, that provider’s usage charges are separate.",
       },
     ],
   },
@@ -288,7 +288,7 @@ export const zhHome: DeepWiden<typeof enHome> = {
       {
         question: "如何加入 Beta？費用是多少？",
         answer:
-          "請使用 Beta 申請表登記試用。我們會在有名額時聯絡你安排入門。現有 Beta 版本可免費下載，付費計劃尚未公布。所選 AI 供應商的用量費用另計。",
+          "請使用 Beta 申請表登記試用。我們會在有名額時聯絡你安排入門。JARVIS 可免費下載。Pro 為按月收費的方案，可在 App 內升級；各方案包括的功能列於價格頁。如使用自己的 API 密鑰，該供應商的用量費用另計。",
       },
     ],
   },

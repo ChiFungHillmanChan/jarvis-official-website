@@ -99,6 +99,12 @@ const en: Record<RouteKey, RouteMeta> = {
       "See JARVIS in action and explore how voice, personal context and Gmail workflows fit into everyday work. Learn about the current beta and its limits.",
     canonical: routes.demo,
   },
+  pricing: {
+    title: "JARVIS Pricing — Free and Pro Plans for Mac",
+    description:
+      "JARVIS is free to download for Mac. See what Free includes, and what Pro adds each month: JARVIS AI usage, Notion, GitHub and Obsidian, automations and more Google mailboxes.",
+    canonical: routes.pricing,
+  },
   beta: {
     title: "Join the JARVIS Beta — Personal AI Assistant",
     description:
@@ -170,6 +176,12 @@ const zhHk: Record<RouteKey, RouteMeta> = {
     description:
       "觀看 JARVIS 示範，了解語音、個人背景與 Gmail 工作流程如何融入日常工作。查看目前 Beta 的使用方式與功能界線，再決定是否參與試用。",
     canonical: routes.demo,
+  },
+  pricing: {
+    title: "JARVIS 價格 — Mac 版免費及 Pro 方案",
+    description:
+      "JARVIS for Mac 可免費下載。了解免費版包括甚麼，以及 Pro 每月加入的功能：JARVIS AI 用量、Notion、GitHub 及 Obsidian 整合、自動排程及更多 Google 郵箱。",
+    canonical: routes.pricing,
   },
   beta: {
     title: "申請 JARVIS Beta — 參與個人 AI 助理試用",

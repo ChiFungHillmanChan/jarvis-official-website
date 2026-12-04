@@ -12,6 +12,7 @@ export function FooterLinks({ locale }: { locale: string }) {
         { label: ui.nav.howItWorks, href: localePath(locale, "/how-it-works") },
         { label: locale === "zh-HK" ? "快速入門" : "Get started", href: localePath(locale, "/get-started") },
         { label: locale === "zh-HK" ? "產品示範" : "Product demo", href: localePath(locale, "/demo") },
+        { label: ui.nav.pricing, href: localePath(locale, "/pricing") },
         { label: ui.nav.download, href: localePath(locale, "/download") },
         { label: ui.footer.security, href: localePath(locale, "/security") },
       ],

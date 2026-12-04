@@ -11,7 +11,7 @@ const routes = [
   { path: "/", expect: [307] },
   { path: "/en", expect: [200] },
   { path: "/zh-HK", expect: [200] },
-  ...["en", "zh-HK"].flatMap(locale => ["product", "demo", "beta"].map(page => ({ path: `/${locale}/${page}`, expect: [200] }))),
+  ...["en", "zh-HK"].flatMap(locale => ["product", "demo", "pricing", "beta"].map(page => ({ path: `/${locale}/${page}`, expect: [200] }))),
   { path: "/en/how-it-works", expect: [200] },
   { path: "/zh-HK/how-it-works", expect: [200] },
   { path: "/en/get-started", expect: [200] },
@@ -139,7 +139,7 @@ async function main() {
       }
       if (path === "/sitemap.xml" && r.ok) {
         const xml = new JSDOM(await r.text(), { contentType: "text/xml" });
-        if (xml.window.document.querySelectorAll("url").length !== 24) issues.push("sitemap must contain 24 localized URLs");
+        if (xml.window.document.querySelectorAll("url").length !== 26) issues.push("sitemap must contain 26 localized URLs");
         xml.window.close();
       }
       const ok = issues.length === 0;
@@ -151,7 +151,7 @@ async function main() {
       console.error("\nFAILED:", JSON.stringify(failures, null, 2));
       process.exitCode = 1;
     } else {
-      console.log(`\nAll ${routes.length} routes passed, including SEO markup on 24 public pages.`);
+      console.log(`\nAll ${routes.length} routes passed, including SEO markup on 26 public pages.`);
     }
   } finally {
     stop();

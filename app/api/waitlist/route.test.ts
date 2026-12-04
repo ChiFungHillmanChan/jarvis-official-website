@@ -38,7 +38,7 @@ const consent = {
   privacyAccepted: true,
   termsAccepted: true,
   privacyVersion: "2026-12-04",
-  termsVersion: "2026-09-24",
+  termsVersion: "2026-12-04",
 };
 let records: Map<string, Record<string, AttributeValue>>;
 
@@ -170,7 +170,7 @@ describe("POST /api/waitlist", () => {
       locale: { S: "zh-HK" },
       status: { S: "pending" },
       privacyVersion: { S: "2026-12-04" },
-      termsVersion: { S: "2026-09-24" },
+      termsVersion: { S: "2026-12-04" },
     });
     expect(record.createdAt!.S).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     expect(record.privacyAcceptedAt).toEqual(record.createdAt);
