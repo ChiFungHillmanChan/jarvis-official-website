@@ -84,7 +84,7 @@ const en: SetupCopy = {
     paragraphs: [
       "Synced email text, groups, instructions and memories are stored in a local SQLite database on your Mac. The database is encrypted (AES-256) with a key kept in macOS Keychain. Provider API keys and Google refresh tokens are stored in macOS Keychain. This is a workspace on one Mac, without cross-device sync.",
       "The group's emails, instructions and relevant memories are sent for analysis to the AI you chose, using your account; with AWS Bedrock they go to the AWS service you configure. Your local copy remains on your Mac; cloud analysis is not offline processing.",
-      "With a local Ollama model, analysis stays on your Mac. JARVIS uses only the AI you chose and does not fall back to another provider automatically. Optional AI email sorting, once you turn it on, also uses that AI if it may receive email, or TypeSafe for classification if you add its key. Google integrations and voice services have separate network use.",
+      "With a local Ollama model, analysis stays on your Mac. JARVIS uses only the AI you chose and does not fall back to another provider automatically. Optional AI email sorting, once you turn it on, also uses only that AI, if it may receive email. Google integrations and voice services have separate network use.",
     ],
   },
   next: {
@@ -162,7 +162,7 @@ const zhHk: SetupCopy = {
     paragraphs: [
       "同步郵件文字、群組、指示與記憶儲存於 Mac 的本機 SQLite 資料庫，資料庫以 AES-256 加密，金鑰存於 macOS Keychain。API 密鑰與 Google refresh token 則儲存於 macOS Keychain。工作區屬於這部 Mac，未支援跨裝置同步。",
       "群組郵件、個人指示與有效記憶會透過你的帳戶傳送至你選擇的 AI 分析；選擇 AWS Bedrock 則傳送至你設定的 AWS 服務。本機副本仍然保留，但雲端分析並非離線處理。",
-      "使用本機 Ollama 模型時，分析留在你的 Mac。JARVIS 只使用你選擇的 AI，不會自動轉用其他供應商。開啟 AI 自動整理後，如該 AI 可接收電郵，整理亦使用該 AI；如你加入 TypeSafe 密鑰，則由 TypeSafe 負責分類。Google 整合及部分語音服務亦會連接網絡。",
+      "使用本機 Ollama 模型時，分析留在你的 Mac。JARVIS 只使用你選擇的 AI，不會自動轉用其他供應商。開啟 AI 自動整理後，如該 AI 可接收電郵，整理亦只使用該 AI。Google 整合及部分語音服務亦會連接網絡。",
     ],
   },
   next: {

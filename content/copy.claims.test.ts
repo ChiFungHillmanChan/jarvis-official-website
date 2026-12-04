@@ -42,7 +42,8 @@ describe("privacy policy: actual processors and consent", () => {
       backupCaveat: /provider logs and backups may remain/i,
       explicitDeletion: /explicitly deleting[^.]*local emails[^.]*without deleting Gmail originals/i,
       deleteAll: /Delete all JARVIS data on this Mac revokes JARVIS’s Google access, deletes its local database[^.]*Keychain entries, and then restarts JARVIS as a fresh install; Ollama and its models are not touched/,
-      typesafeNoTraining: /TypeSafe[^.]*receives the email details[^.]*; its privacy policy states that it does not train/,
+      sortingOnlyChosen: /each message are sent only to your chosen AI provider, which classifies it/,
+      gmailOnlyTo: /sends Gmail content only to AI services whose terms exclude training on it by default: JARVIS AI, OpenAI, Anthropic Claude, Amazon Bedrock, a local Ollama model on your Mac, or Google Gemini after you confirm that your key has billing enabled/,
       calendarRule: /Calendar event titles and locations follow the same rule: other AI services are told only how many meetings/,
     },
     {
@@ -62,7 +63,8 @@ describe("privacy policy: actual processors and consent", () => {
       backupCaveat: /供應商紀錄及備份.*可能.*繼續存在/,
       explicitDeletion: /明確刪除帳戶.*本機郵件.*不會刪除 Gmail 原信/,
       deleteAll: /刪除此 Mac 上的所有 JARVIS 資料」會撤銷 JARVIS 的 Google 存取權限，刪除其本機資料庫.*鑰匙圈項目，然後以全新安裝狀態重新啟動 JARVIS；Ollama 及其中的模型不受影響/,
-      typesafeNoTraining: /TypeSafe 會收到第 6 節所述的郵件資料；其私隱政策列明不會以你的輸入內容訓練/,
+      sortingOnlyChosen: /每封郵件的寄件者、收件者、主旨及最多 6,000 個字元的內容只會傳送至你選擇的 AI 供應商，由其分類/,
+      gmailOnlyTo: /只會把 Gmail 內容傳送至條款預設不以此訓練模型的 AI 服務：JARVIS AI、OpenAI、Anthropic Claude、Amazon Bedrock、你 Mac 上的本機 Ollama 模型，或在你確認金鑰已啟用付費後的 Google Gemini/,
       calendarRule: /Google 日曆活動的標題及地點亦按同一規則處理：其他 AI 服務只會得知你當天有多少個會議/,
     },
   ];
@@ -71,7 +73,8 @@ describe("privacy policy: actual processors and consent", () => {
     const text = sectionBody(entry.copy.privacy, "ai-processing");
     expect(text).toMatch(entry.defaultProvider);
     expect(text).toMatch(entry.earlierDefault);
-    expect(text).toContain("TypeSafe");
+    // Desktop 1.0.0 removed TypeSafe: sorting goes only to the AI the user chose.
+    expect(text).toMatch(entry.sortingOnlyChosen);
     for (const provider of ["OpenAI", "Anthropic", "Amazon Bedrock", "MiniMax", "Moonshot AI", "Qwen", "Ollama"]) {
       expect(text).toContain(provider);
     }
@@ -113,12 +116,18 @@ describe("privacy policy: actual processors and consent", () => {
     const section = entry.copy.privacy.sections.find((section) => section.id === "google-limited-use");
     expect(section?.body).toContain("Limited Use");
     expect(section?.body).toMatch(/not a claim of Google verification|不代表已取得 Google 驗證/);
-    // TypeSafe receives Gmail content too, so the "only to" list must name it.
-    expect(section?.body).toMatch(entry.typesafeNoTraining);
+    // The "only to" list must stay complete now that no sorting-only service receives Gmail content.
+    expect(section?.body).toMatch(entry.gmailOnlyTo);
     expect(section?.body).toMatch(entry.calendarRule);
     expect(section?.links).toEqual(expect.arrayContaining([
       expect.objectContaining({ href: "https://developers.google.com/terms/api-services-user-data-policy" }),
     ]));
+  });
+
+  it.each(locales)("no longer names TypeSafe after desktop 1.0.0 removed it ($locale)", (entry) => {
+    const text = JSON.stringify([entry.copy.privacy, entry.copy.security, getSetupCopy(entry.locale)]);
+    expect(text).not.toMatch(/TypeSafe|typesafe\.ai|\bJev\b/i);
+    expect(sectionBody(entry.copy.security, "processing")).toMatch(/sends message details only to the AI you chose|只會將郵件資料傳送至你選擇的 AI/);
   });
 
   it("does not claim customer-managed-key encryption at rest, which is not implemented", () => {
