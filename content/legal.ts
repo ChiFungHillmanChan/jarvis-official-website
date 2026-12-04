@@ -115,7 +115,7 @@ export const enLegal: LegalCopy = {
   },
   terms: {
     heading: "Terms and Conditions",
-    lastUpdated: "Last updated: 24 September 2026 · Version 2026-09-24",
+    lastUpdated: "Last updated: 4 December 2026 · Version 2026-12-04",
     summary: "The terms for using the website, applying to the beta and using JARVIS as your AI personal assistant.",
     sections: [
       {
@@ -149,28 +149,33 @@ export const enLegal: LegalCopy = {
         body: "Connected accounts, AI providers, voice services and downloads from other services are also governed by their own terms. You choose whether to connect them and are responsible for charges on API or cloud accounts you supply. Selecting local storage does not mean all requests are offline or free.\n\nApplying for beta access does not purchase a subscription or authorise a charge. Any future paid offer must state its price, billing period, included features, renewal, cancellation and refund terms before you purchase. A test checkout, proposed price or roadmap label does not by itself create a paid entitlement. Separate terms expressly accepted for a paid order apply to that order.",
       },
       {
+        id: "subscription",
+        title: "7. Pro subscription",
+        body: "JARVIS Pro is a monthly subscription, billed in Hong Kong dollars through Stripe. Its price and what it includes are shown on our Pricing page and in the app before you subscribe.\n\nPro renews automatically each month, and each billing period is charged at its start, until you cancel. You can cancel at any time in the app; Pro then stays active until the end of the billing period you have already paid for, and does not renew. We do not refund partial billing periods, unless the law requires us to.\n\nWe may change the price of Pro. We will tell you before a new price applies, and you can cancel before it does.",
+      },
+      {
         id: "acceptable-use",
-        title: "7. Acceptable use",
+        title: "8. Acceptable use",
         body: "Use the website and application lawfully. Do not access accounts or data without authority; infringe privacy or intellectual-property rights; distribute malware, spam or fraudulent material; evade access restrictions or rate limits; or disrupt the service or its providers. Do not use the service for unlawful surveillance or deceptive impersonation.\n\nDo not resell access, misrepresent affiliation with JARVIS, or copy or exploit our materials beyond your licence or what applicable law permits. Security concerns can be reported privately using the contact on our Security page; a report does not authorise testing that accesses another person’s information or disrupts the service.",
       },
       {
         id: "feedback",
-        title: "8. Feedback and intellectual property",
+        title: "9. Feedback and intellectual property",
         body: "Our website materials, branding and software are protected by intellectual-property rights belonging to us or our licensors. You may share links to the website and use materials where permitted by law or an express licence.\n\nIf you voluntarily submit suggestions, you allow us to use them to improve JARVIS without an obligation to implement them or pay compensation. This does not transfer ownership of your underlying content or permit publication of private messages, identifying feedback or testimonials without appropriate permission.",
       },
       {
         id: "ending-access",
-        title: "9. Ending or suspending access",
+        title: "10. Ending or suspending access",
         body: "You may stop using JARVIS or withdraw a beta application at any time. Remove connected-service access and local data separately if you want them deleted; stopping use or uninstalling alone may not remove them. The Privacy Policy explains these controls.\n\nWe may restrict access where reasonably necessary to address misuse, security, legal obligations or a discontinued beta programme. Where practicable, we will give notice and explain the reason. This does not limit rights under an existing paid order or mandatory law. Terms intended to continue, including intellectual-property provisions and rights arising before termination, survive the end of access.",
       },
       {
         id: "responsibility-limits",
-        title: "10. Warranties and legal rights",
+        title: "11. Warranties and legal rights",
         body: "To the extent permitted by applicable law, the website and beta software are provided as available, without a promise of uninterrupted operation, error-free results or fitness for a particular purpose. We do not guarantee that a third-party service will remain available or that AI output is accurate.\n\nNothing in these terms excludes or limits liability for fraud, death or personal injury caused by negligence, or any other liability or statutory consumer right that cannot lawfully be excluded or limited. These terms do not remove remedies that applicable law requires us to provide.",
       },
       {
         id: "law-changes-contact",
-        title: "11. Changes, governing law and contact",
+        title: "12. Changes, governing law and contact",
         body: `We may update these terms as the service develops, identify the effective version and notify affected users of material changes as appropriate. Revised terms apply prospectively; where a change requires fresh acceptance, we will request it. An existing paid order is not silently rewritten by a website update.\n\nThese terms are governed by the laws of the Hong Kong Special Administrative Region. Hong Kong courts have non-exclusive jurisdiction, without affecting mandatory rights or forums available to you under applicable law. If a provision is unenforceable, the remaining provisions continue so far as legally possible.\n\nFor service questions or a dispute, contact ${company.contactEmail} or write to the registered office above. The English and Traditional Chinese versions are intended to convey the same terms; please contact us if you identify a discrepancy.`,
         links: [contactLink],
       },
@@ -313,7 +318,7 @@ export const zhLegal: LegalCopy = {
   },
   terms: {
     heading: "使用條款及細則",
-    lastUpdated: "最後更新：2026 年 9 月 24 日 · 版本 2026-09-24",
+    lastUpdated: "最後更新：2026 年 12 月 4 日 · 版本 2026-12-04",
     summary: "適用於瀏覽網站、申請 Beta 及使用 JARVIS AI 個人助理的條款。",
     sections: [
       {
@@ -347,28 +352,33 @@ export const zhLegal: LegalCopy = {
         body: "已連接帳戶、AI 供應商、語音服務及其他服務的下載，同時受各自條款約束。你可選擇是否連接，並須負責你提供的 API 或雲端帳戶所產生的費用。本機儲存不代表所有請求均離線或免費。\n\nBeta 申請不是訂閱購買，亦不授權扣款。日後任何收費方案均須在購買前列明價格、計費週期、所含功能、續訂、取消及退款條款。測試付款、擬定價格或路線圖標示本身不構成付費權益。你另行明確接受的付費訂單條款適用於該訂單。",
       },
       {
+        id: "subscription",
+        title: "7. Pro 訂閱",
+        body: "JARVIS Pro 為按月訂閱，以港幣經 Stripe 收費。訂閱前，網站的價格頁及 App 內會列明 Pro 的價格及所包括的功能。\n\nPro 每月自動續期，每個計費期在開始時收費，直至你取消為止。你可隨時在 App 內取消；取消後，Pro 會維持至已付費的計費期完結，其後不再續期。除法律另有規定外，我們不會就未用完的部分計費期退款。\n\n我們可調整 Pro 的價格。新價格生效前，我們會通知你，你可在新價格生效前取消。",
+      },
+      {
         id: "acceptable-use",
-        title: "7. 可接受的使用方式",
+        title: "8. 可接受的使用方式",
         body: "請合法使用網站及應用程式。不得未經授權存取帳戶或資料、侵犯私隱或知識產權、散播惡意軟件、垃圾訊息或詐騙內容、規避存取限制或流量限制，或干擾服務及供應商。不得將服務用於非法監控或欺騙性冒認。\n\n除授權或適用法律容許外，不得轉售存取權、冒稱與 JARVIS 有聯繫，或複製及利用我們的資料。你可透過安全頁的聯絡方式私下報告問題；提交報告不代表獲准進行涉及他人資料或干擾服務的測試。",
       },
       {
         id: "feedback",
-        title: "8. 意見及知識產權",
+        title: "9. 意見及知識產權",
         body: "網站資料、品牌及軟件受我們或授權人的知識產權保護。你可分享網站連結，並在法律或明確授權容許的範圍內使用資料。\n\n如你自願提出建議，即允許我們將建議用於改善 JARVIS，而不負有採納或支付報酬的義務。這不轉讓原有內容的擁有權，亦不允許我們未經適當許可公開私人訊息、可識別身份的回饋或推薦內容。",
       },
       {
         id: "ending-access",
-        title: "9. 停止或暫停使用",
+        title: "10. 停止或暫停使用",
         body: "你可隨時停止使用 JARVIS 或撤回 Beta 申請。如要刪除資料，須另行處理已連接服務的授權及本機資料；停止使用或解除安裝本身未必會清除資料。私隱政策說明相關控制。\n\n我們可在處理濫用、安全、法律責任或結束 Beta 計劃的合理需要下限制使用。在可行的情況下，我們會通知你並說明原因。這不限制既有付費訂單或強制適用法律賦予的權利。按性質應持續生效的條款，包括知識產權條款及終止前已產生的權利，在使用結束後仍然有效。",
       },
       {
         id: "responsibility-limits",
-        title: "10. 保證及法定權利",
+        title: "11. 保證及法定權利",
         body: "在適用法律容許的範圍內，網站及 Beta 軟件按可供使用的狀態提供，我們不承諾服務不中斷、結果沒有錯誤，或符合特定用途。我們不保證第三方服務會持續提供，或 AI 輸出準確。\n\n本條款不排除或限制欺詐、因疏忽導致死亡或人身傷害的責任，或任何依法不得排除或限制的責任及消費者法定權利，亦不免除適用法律要求我們提供的補救。",
       },
       {
         id: "law-changes-contact",
-        title: "11. 更新、適用法律及聯絡",
+        title: "12. 更新、適用法律及聯絡",
         body: `我們可因服務發展更新本條款，列明生效版本，並按情況通知受影響使用者有關重大變更。修訂條款僅適用於生效後的使用；如變更須重新接受，我們會提出要求。網站更新不會默默改寫既有付費訂單。\n\n本條款受香港特別行政區法律管轄。香港法院具有非專屬司法管轄權，但不影響適用法律賦予你的強制權利或可用的爭議處理法院。如任何條文不可執行，其餘條文在法律容許的範圍內繼續有效。\n\n服務查詢或爭議請電郵至 ${company.contactEmail}，或寄往上述註冊辦事處。英文及繁體中文版本旨在表達相同條款；如發現差異，請聯絡我們。`,
         links: [contactLink],
       },

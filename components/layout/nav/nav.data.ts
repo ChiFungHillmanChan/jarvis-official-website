@@ -8,6 +8,7 @@ export function buildNavLinks(locale: string, ui: UiStrings): NavLink[] {
     { label: ui.nav.product, href: localePath(locale, "/product") },
     { label: ui.nav.howItWorks, href: localePath(locale, "/how-it-works") },
     { label: locale === "zh-HK" ? "示範" : "Demo", href: localePath(locale, "/demo") },
+    { label: ui.nav.pricing, href: localePath(locale, "/pricing") },
     { label: ui.nav.company, href: localePath(locale, "/company") },
   ];
 }

@@ -16,7 +16,7 @@ export const enHome = {
       {
         label: "Bring it together",
         title: "Different inboxes.\nThe same project.",
-        body: "Sync multiple Gmail accounts to one workspace on your Mac. Search the mail you have synced, then select related messages and group them across inboxes.",
+        body: "Sync Gmail to one workspace on your Mac, and add more Gmail accounts with Pro. Search the mail you have synced, then select related messages and group them across inboxes.",
         prompt: "Client launch · 3 emails · 2 inboxes",
         result: "You choose the emails. Gmail stays unchanged.",
         icon: "mail",
@@ -103,7 +103,7 @@ export const enHome = {
       {
         question: "What is JARVIS?",
         answer:
-          "JARVIS is a personal AI assistant for everyday work, currently available as a macOS beta. Bring multiple Gmail accounts together, group related emails, add your own instructions and ask the AI you choose for analysis with source references. The current version is a private beta.",
+          "JARVIS is a personal AI assistant for everyday work, currently available as a macOS beta. Bring your Gmail into one workspace (several accounts with Pro), group related emails, add your own instructions and ask the AI you choose for analysis with source references. The current version is a private beta.",
       },
       {
         question: "Who is it for?",
@@ -118,7 +118,7 @@ export const enHome = {
       {
         question: "Do I need my own AI API key?",
         answer:
-          "Use your own API key for the AI you choose, such as OpenAI, Gemini, Claude, Kimi, Qwen or another OpenAI-compatible service, or a local Ollama model with no key. Provider usage charges are separate from JARVIS, and JARVIS does not provide hosted AI. The email workspace can also use your own AWS Bedrock configuration.",
+          "No. Sign in to use JARVIS AI, our own hosted AI service, with no API key. Its usage comes out of your JARVIS AI credit: top-ups, the usage included with Pro, or test credit we approve on request. You can instead use your own API key for the AI you choose, such as OpenAI, Gemini, Claude, Kimi, Qwen or another OpenAI-compatible service, or a local Ollama model with no key; that provider’s usage charges are separate from JARVIS. The email workspace can also use your own AWS Bedrock configuration.",
       },
       {
         question: "Does everything stay on my Mac?",
@@ -138,7 +138,7 @@ export const enHome = {
       {
         question: "How do I join the beta, and what does it cost?",
         answer:
-          "Request beta access using our application form. We’ll contact you as onboarding places become available. The current beta download is free; paid plans have not been announced. Any usage charges from your chosen AI provider are separate.",
+          "Request beta access using our application form. We’ll contact you as onboarding places become available. JARVIS is free to download. Pro is a monthly plan that you upgrade to inside the app; the Pricing page lists what each plan includes. If you use your own API key, that provider’s usage charges are separate.",
       },
     ],
   },
@@ -169,7 +169,7 @@ export const zhHome: DeepWiden<typeof enHome> = {
       {
         label: "集中所需內容",
         title: "不同信箱，\n同一個項目。",
-        body: "在 Mac 的同一個工作區同步多個 Gmail，搜尋已同步的郵件，再跨信箱選取相關內容，加入同一個群組。",
+        body: "在 Mac 的同一個工作區同步 Gmail，升級 Pro 可加入更多 Gmail 帳戶。搜尋已同步的郵件，再跨信箱選取相關內容，加入同一個群組。",
         prompt: "客戶發佈項目 · 3 封郵件 · 2 個信箱",
         result: "郵件由你選擇，Gmail 內容不會改動。",
         icon: "mail",
@@ -253,7 +253,7 @@ export const zhHome: DeepWiden<typeof enHome> = {
       {
         question: "JARVIS 是甚麼？",
         answer:
-          "JARVIS 是協助日常工作的個人 AI 助理，目前提供 macOS Beta 版本，可集中多個 Gmail、將相關郵件分組、加入個人指示，再讓你選擇的 AI 產生附來源引用的分析。目前版本正進行私人 Beta 測試。",
+          "JARVIS 是協助日常工作的個人 AI 助理，目前提供 macOS Beta 版本，可集中 Gmail（Pro 可連接多個帳戶）、將相關郵件分組、加入個人指示，再讓你選擇的 AI 產生附來源引用的分析。目前版本正進行私人 Beta 測試。",
       },
       {
         question: "JARVIS 適合誰使用？",
@@ -268,7 +268,7 @@ export const zhHome: DeepWiden<typeof enHome> = {
       {
         question: "我需要自己的 AI API 金鑰嗎？",
         answer:
-          "你可以使用自己的 API 金鑰連接所選的 AI，例如 OpenAI、Gemini、Claude、Kimi、Qwen 或其他兼容 OpenAI 格式的服務，亦可使用無須金鑰的本機 Ollama 模型。供應商用量費用與 JARVIS 分開計算，JARVIS 不提供代管 AI 服務。電郵工作區亦支援你自己的 AWS Bedrock 設定。",
+          "不需要。你可以登入後使用我們自家的代管 AI 服務 JARVIS AI，無須 API 金鑰；用量從你的 JARVIS AI 額度扣除，額度來自增值、Pro 每月包含的用量，或經申請並由我們批核的測試額度。你亦可以使用自己的 API 金鑰連接所選的 AI，例如 OpenAI、Gemini、Claude、Kimi、Qwen 或其他兼容 OpenAI 格式的服務，或使用無須金鑰的本機 Ollama 模型；該供應商的用量費用與 JARVIS 分開計算。電郵工作區亦支援你自己的 AWS Bedrock 設定。",
       },
       {
         question: "所有資料都會留在我的 Mac 嗎？",
@@ -288,7 +288,7 @@ export const zhHome: DeepWiden<typeof enHome> = {
       {
         question: "如何加入 Beta？費用是多少？",
         answer:
-          "請使用 Beta 申請表登記試用。我們會在有名額時聯絡你安排入門。現有 Beta 版本可免費下載，付費計劃尚未公布。所選 AI 供應商的用量費用另計。",
+          "請使用 Beta 申請表登記試用。我們會在有名額時聯絡你安排入門。JARVIS 可免費下載。Pro 為按月收費的方案，可在 App 內升級；各方案包括的功能列於價格頁。如使用自己的 API 密鑰，該供應商的用量費用另計。",
       },
     ],
   },

@@ -4,6 +4,7 @@ type UiStrings = {
   nav: {
     product: string;
     howItWorks: string;
+    pricing: string;
     primaryLabel: string;
     company: string;
     contact: string;
@@ -52,6 +53,7 @@ const ui: Record<Locale, UiStrings> = {
     nav: {
       product: "Product",
       howItWorks: "How it works",
+      pricing: "Pricing",
       primaryLabel: "Main navigation",
       company: "Company",
       contact: "Contact",
@@ -95,6 +97,7 @@ const ui: Record<Locale, UiStrings> = {
     nav: {
       product: "產品",
       howItWorks: "使用方式",
+      pricing: "價格",
       primaryLabel: "主要導覽",
       company: "公司",
       contact: "聯絡",

@@ -90,7 +90,7 @@ const en: Record<RouteKey, RouteMeta> = {
   product: {
     title: "JARVIS AI Assistant — Voice, Memory & Gmail Workflows",
     description:
-      "Explore JARVIS: voice and text conversations, multiple Gmail accounts, email groups and source-linked memories. See what the current macOS beta can do.",
+      "Explore JARVIS: voice and text conversations, Gmail with more accounts on Pro, email groups and source-linked memories. See what the current macOS beta can do.",
     canonical: routes.product,
   },
   demo: {
@@ -98,6 +98,12 @@ const en: Record<RouteKey, RouteMeta> = {
     description:
       "See JARVIS in action and explore how voice, personal context and Gmail workflows fit into everyday work. Learn about the current beta and its limits.",
     canonical: routes.demo,
+  },
+  pricing: {
+    title: "JARVIS Pricing — Free and Pro Plans for Mac",
+    description:
+      "JARVIS is free to download for Mac. See what Free includes, and what Pro adds each month: JARVIS AI usage, Notion, GitHub and Obsidian, automations and more Google mailboxes.",
+    canonical: routes.pricing,
   },
   beta: {
     title: "Join the JARVIS Beta — Personal AI Assistant",
@@ -162,7 +168,7 @@ const zhHk: Record<RouteKey, RouteMeta> = {
   product: {
     title: "JARVIS AI 助理功能 — 語音、記憶與 Gmail 工作流程",
     description:
-      "了解 JARVIS 的語音及文字對話、多個 Gmail 帳戶、跨信箱分組與可核對來源的記憶。查看目前 macOS Beta 的功能、資料處理方式與使用限制。",
+      "了解 JARVIS 的語音及文字對話、Gmail（Pro 可連接多個帳戶）、郵件分組與可核對來源的記憶。查看目前 macOS Beta 的功能、資料處理方式與使用限制。",
     canonical: routes.product,
   },
   demo: {
@@ -170,6 +176,12 @@ const zhHk: Record<RouteKey, RouteMeta> = {
     description:
       "觀看 JARVIS 示範，了解語音、個人背景與 Gmail 工作流程如何融入日常工作。查看目前 Beta 的使用方式與功能界線，再決定是否參與試用。",
     canonical: routes.demo,
+  },
+  pricing: {
+    title: "JARVIS 價格 — Mac 版免費及 Pro 方案",
+    description:
+      "JARVIS for Mac 可免費下載。了解免費版包括甚麼，以及 Pro 每月加入的功能：JARVIS AI 用量、Notion、GitHub 及 Obsidian 整合、自動排程及更多 Google 郵箱。",
+    canonical: routes.pricing,
   },
   beta: {
     title: "申請 JARVIS Beta — 參與個人 AI 助理試用",

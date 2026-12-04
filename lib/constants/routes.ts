@@ -4,6 +4,7 @@ export const routes = {
   home: "/",
   product: "/product",
   demo: "/demo",
+  pricing: "/pricing",
   beta: "/beta",
   howItWorks: "/how-it-works",
   getStarted: "/get-started",

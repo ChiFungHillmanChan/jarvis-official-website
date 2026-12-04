@@ -188,6 +188,10 @@ describe("marketing body copy carries no unsupported claims", () => {
     // Reply-draft bans removed 2026-12-04: since desktop v0.5.16 (PR #73) a reply
     // draft is addressed to the original sender and stays in the same Gmail thread.
     { pattern: /24\/7|around the clock|round[- ]the[- ]clock|\balways[- ]on\b|while you sleep|24 hours a day|never sleeps|while you(?:'|’)re asleep|even when your Mac is (?:asleep|closed|off)/i, reason: "JARVIS runs only while the Mac is awake and JARVIS is open (desktop 0.5.12). A true negation matches too; reword it, or change this pattern on purpose together with the sleep FAQ" },
+    // From desktop 1.0.1, Free connects one Google account; more mailboxes are Pro.
+    { pattern: /multiple Gmail|多個 Gmail/i, reason: "additional Google mailboxes are a Pro feature (desktop 1.0.1); say so where more accounts are mentioned" },
+    // JARVIS AI, the hosted AI service, shipped in desktop 0.5.17.
+    { pattern: /does not provide hosted AI|不提供代管 AI|Cloud AI uses your own API key|雲端 AI 使用你自己的 API 金鑰/i, reason: "JARVIS AI is a hosted AI service that needs no API key" },
     { pattern: /全天候|全年無休|不分晝夜|24 ?小時(運作|執行|待命)|日以繼夜|通宵|二十四小時(運作|執行|待命)|在你(?:睡覺|休息|入睡)(?:時|期間)/, reason: "JARVIS runs only while the Mac is awake and JARVIS is open (desktop 0.5.12). A true negation matches too; reword it, or change this pattern on purpose together with the sleep FAQ" },
   ];
 
@@ -229,6 +233,23 @@ describe("marketing body copy carries no unsupported claims", () => {
 
   it.each(banned)("no page, component or content source matches $pattern ($reason)", ({ pattern }) => {
     expect(sources.filter((s) => pattern.test(s.text)).map((s) => s.path)).toEqual([]);
+  });
+
+  it("ties every mention of more Gmail accounts to Pro, in both languages", () => {
+    // A clause that offers more or several Gmail accounts must name Pro in the same clause.
+    const offers = /[^.。；;]*(?:more Gmail accounts|several accounts|more accounts|多個帳戶|更多 Gmail 帳戶)[^.。；;]*/g;
+    const found = sources.flatMap((s) => [...s.text.matchAll(offers)].map((m) => ({ path: s.path, clause: m[0] })));
+    expect(found.length).toBeGreaterThanOrEqual(10);
+    expect(found.filter(({ clause }) => !/\bPro\b/.test(clause))).toEqual([]);
+  });
+
+  it.each([
+    { home: en.home, question: /own AI API key/, facts: [/^No\./, /JARVIS AI, our own hosted AI service, with no API key/, /top-ups, the usage included with Pro, or test credit we approve/, /usage charges are separate from JARVIS/] },
+    { home: zhHk.home, question: /API 金鑰/, facts: [/^不需要。/, /自家的代管 AI 服務 JARVIS AI，無須 API 金鑰/, /增值、Pro 每月包含的用量，或經申請並由我們批核的測試額度/, /用量費用與 JARVIS 分開計算/] },
+  ])("the API-key FAQ offers JARVIS AI and keeps own-key charges separate ($question)", ({ home, question, facts }) => {
+    const item = home.faq.items.find((item) => question.test(item.question));
+    expect(item).toBeDefined();
+    for (const fact of facts) expect(item?.answer).toMatch(fact);
   });
 
   // Desktop 1.0.0: the default Notion connection (official sign-in, Notion MCP)
