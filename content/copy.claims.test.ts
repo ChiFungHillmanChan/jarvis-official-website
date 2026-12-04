@@ -176,8 +176,8 @@ describe("marketing body copy carries no unsupported claims", () => {
     { pattern: /CloudWatch alarms notify/i, reason: "unverified ops claim removed 2026-08" },
     { pattern: /multi-factor authentication required/i, reason: "unverified ops claim removed 2026-08" },
     { pattern: /\bGPT\b/, reason: "mail analysis uses the AI the user chose (desktop 0.5.0)" },
-    { pattern: /draft(s|ed|ing)? (a )?repl(y|ies)/i, reason: "Gmail drafts are new emails, not threaded replies" },
-    { pattern: /草擬回覆|回覆草稿/, reason: "Gmail drafts are new emails, not threaded replies" },
+    // Reply-draft bans removed 2026-12-04: since desktop v0.5.16 (PR #73) a reply
+    // draft is addressed to the original sender and stays in the same Gmail thread.
     { pattern: /24\/7|around the clock|round[- ]the[- ]clock|\balways[- ]on\b|while you sleep|24 hours a day|never sleeps|while you(?:'|’)re asleep|even when your Mac is (?:asleep|closed|off)/i, reason: "JARVIS runs only while the Mac is awake and JARVIS is open (desktop 0.5.12). A true negation matches too; reword it, or change this pattern on purpose together with the sleep FAQ" },
     { pattern: /全天候|全年無休|不分晝夜|24 ?小時(運作|執行|待命)|日以繼夜|通宵|二十四小時(運作|執行|待命)|在你(?:睡覺|休息|入睡)(?:時|期間)/, reason: "JARVIS runs only while the Mac is awake and JARVIS is open (desktop 0.5.12). A true negation matches too; reword it, or change this pattern on purpose together with the sleep FAQ" },
   ];

@@ -21,7 +21,7 @@ export function buildPageJsonLd(locale: string, routeKey: RouteKey) {
   const route = getRouteMetadata(normalized)[routeKey];
   const url = `${siteUrl}${localePath(normalized, route.canonical)}`;
   const isHome = routeKey === "home";
-  const describesSoftware = ["home", "product", "demo", "howItWorks", "download", "beta"].includes(routeKey);
+  const describesSoftware = ["home", "product", "demo", "howItWorks", "getStarted", "download", "beta"].includes(routeKey);
   const page = {
     "@type": routeKey === "contact" ? "ContactPage" : routeKey === "company" ? "AboutPage" : "WebPage",
     "@id": `${url}#webpage`,

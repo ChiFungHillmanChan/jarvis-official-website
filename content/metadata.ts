@@ -111,6 +111,12 @@ const en: Record<RouteKey, RouteMeta> = {
       "Set up JARVIS for voice and text, then connect Gmail, group messages and analyse them with your own context. Learn AI settings, data controls and beta limits.",
     canonical: routes.howItWorks,
   },
+  getStarted: {
+    title: "Get Started with JARVIS — Setup Steps and Video Guides",
+    description:
+      "Install JARVIS on your Mac, sign in to use JARVIS AI without an API key, connect Google past the unverified-app screen, and watch short video guides.",
+    canonical: routes.getStarted,
+  },
   company: {
     title: "About JARVIS AI",
     description: "Meet JARVIS AI LIMITED, the company building a personal AI assistant. Learn about our approach to useful AI, clear controls and everyday work.",
@@ -176,6 +182,12 @@ const zhHk: Record<RouteKey, RouteMeta> = {
     description:
       "從語音及文字對話開始設定 JARVIS，再連接 Gmail、跨信箱分組，配合個人指示與來源記憶分析。了解 AI 設定、資料處理及目前 Beta 的使用界線。",
     canonical: routes.howItWorks,
+  },
+  getStarted: {
+    title: "JARVIS 快速入門 — 設定步驟及教學短片",
+    description:
+      "在 Mac 安裝 JARVIS，登入後無須 API 密鑰即可使用 JARVIS AI；按截圖完成 Google 連接，並觀看粵語教學短片。",
+    canonical: routes.getStarted,
   },
   company: {
     title: "關於 JARVIS AI",
