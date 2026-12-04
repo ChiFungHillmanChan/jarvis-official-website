@@ -90,7 +90,7 @@ const en: Record<RouteKey, RouteMeta> = {
   product: {
     title: "JARVIS AI Assistant — Voice, Memory & Gmail Workflows",
     description:
-      "Explore JARVIS: voice and text conversations, multiple Gmail accounts, email groups and source-linked memories. See what the current macOS beta can do.",
+      "Explore JARVIS: voice and text conversations, Gmail with more accounts on Pro, email groups and source-linked memories. See what the current macOS beta can do.",
     canonical: routes.product,
   },
   demo: {
@@ -168,7 +168,7 @@ const zhHk: Record<RouteKey, RouteMeta> = {
   product: {
     title: "JARVIS AI 助理功能 — 語音、記憶與 Gmail 工作流程",
     description:
-      "了解 JARVIS 的語音及文字對話、多個 Gmail 帳戶、跨信箱分組與可核對來源的記憶。查看目前 macOS Beta 的功能、資料處理方式與使用限制。",
+      "了解 JARVIS 的語音及文字對話、Gmail（Pro 可連接多個帳戶）、郵件分組與可核對來源的記憶。查看目前 macOS Beta 的功能、資料處理方式與使用限制。",
     canonical: routes.product,
   },
   demo: {

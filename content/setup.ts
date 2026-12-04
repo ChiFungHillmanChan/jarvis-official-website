@@ -29,8 +29,8 @@ const en: SetupCopy = {
     items: [
       "The current beta requires a Mac with Apple Silicon and macOS 12 or later.",
       "Beta access and the JARVIS macOS app. JARVIS has not yet completed Google verification, so Google shows a warning before you connect an account; step 1 explains how to continue.",
-      "An AI you already use: your own API key for OpenAI, Gemini, Claude, Kimi, Qwen or another OpenAI-compatible service, or a local Ollama model with no key. Provider usage is billed separately to your account. Your own AWS Bedrock is another email analysis option.",
-      "For the email workflow: one or more Gmail accounts, and an internet connection for Gmail sync and cloud AI.",
+      "An AI: sign in to use JARVIS AI with no API key, or use your own API key for OpenAI, Gemini, Claude, Kimi, Qwen or another OpenAI-compatible service, or a local Ollama model with no key. With your own key, that provider bills its usage separately to your account. Your own AWS Bedrock is another email analysis option.",
+      "For the email workflow: a Gmail account (connecting more than one needs Pro), and an internet connection for Gmail sync and cloud AI.",
     ],
   },
   stepsTitle: "From your first conversation to an email workflow",
@@ -107,8 +107,8 @@ const zhHk: SetupCopy = {
     items: [
       "目前 Beta 需要一部配備 Apple Silicon、執行 macOS 12 或以上版本的 Mac。",
       "Beta 使用資格及 JARVIS macOS 應用程式。JARVIS 尚未完成 Google 驗證，連接帳戶前 Google 會先顯示警告；第 1 步說明如何繼續。",
-      "你已在使用的 AI：OpenAI、Gemini、Claude、Kimi、Qwen 或其他兼容 OpenAI 格式服務的 API 密鑰，或無須密鑰的本機 Ollama 模型。供應商用量另行計入你的帳戶。電郵分析亦可選擇你自己的 AWS Bedrock。",
-      "進行電郵工作流程需要一個或多個 Gmail 帳戶，以及同步 Gmail 及使用雲端 AI 所需的網絡連線。",
+      "一個 AI：登入後使用無須 API 密鑰的 JARVIS AI，或使用你自己的 OpenAI、Gemini、Claude、Kimi、Qwen 或其他兼容 OpenAI 格式服務的 API 密鑰，或無須密鑰的本機 Ollama 模型。使用自己的密鑰時，供應商用量另行計入你的帳戶。電郵分析亦可選擇你自己的 AWS Bedrock。",
+      "進行電郵工作流程需要一個 Gmail 帳戶（連接多於一個須升級 Pro），以及同步 Gmail 及使用雲端 AI 所需的網絡連線。",
     ],
   },
   stepsTitle: "從第一次對話到電郵工作流程",
