@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.108
+JARVIS is an AI assistant on your Mac for mail,
+
+2
+00:00:04.108 --> 00:00:06.427
+follow-ups and your calendar.
+
+3
+00:00:06.427 --> 00:00:08.426
+Set it up in two minutes.
+
+4
+00:00:09.376 --> 00:00:11.618
+First, choose your AI.
+
+5
+00:00:11.618 --> 00:00:16.612
+We recommend JARVIS AI: no API key, just sign in.
+
+6
+00:00:18.176 --> 00:00:24.688
+Choose Sign in to use JARVIS AI and sign in in your browser.
+
+7
+00:00:24.688 --> 00:00:28.052
+JARVIS then tests your account.
+
+8
+00:00:29.002 --> 00:00:33.019
+When you see "JARVIS AI answered", you are done.
+
+9
+00:00:33.019 --> 00:00:38.374
+Requests go through JARVIS's server to AI models on AWS Bedrock.
+
+10
+00:00:39.324 --> 00:00:43.292
+Have an OpenAI, Gemini or Claude API key?
+
+11
+00:00:43.292 --> 00:00:46.776
+Choose it below to use your own key.
+
+12
+00:00:47.726 --> 00:00:50.231
+No JARVIS AI credit yet?
+
+13
+00:00:50.231 --> 00:00:53.570
+Top up later in Settings, Usage.
+
+14
+00:00:54.520 --> 00:00:59.448
+Step two: connect Google Calendar.
+
+15
+00:00:59.448 --> 00:01:07.420
+JARVIS only adds, moves or cancels events when you ask.
+
+16
+00:01:08.370 --> 00:01:14.646
+Step three: ask JARVIS something, like "What's on my calendar tomorrow?"
+
+17
+00:01:15.596 --> 00:01:19.376
+In the workspace, choose Assistant at the top right.
+
+18
+00:01:21.496 --> 00:01:25.022
+JARVIS checks your calendar, answers,
+
+19
+00:01:25.022 --> 00:01:29.788
+and opens the result in a tab so you can check it.
+
+20
+00:01:38.940 --> 00:01:46.426
+To sort your mail, open Mail and choose Connect Gmail account.
+
+21
+00:01:46.426 --> 00:01:48.720
+See the mail video.
+
+22
+00:01:49.670 --> 00:01:50.585
+Questions?
+
+23
+00:01:50.585 --> 00:01:55.706
+Choose Report a problem at the bottom right to email us.

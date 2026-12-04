@@ -6,6 +6,7 @@ export const routes = {
   demo: "/demo",
   beta: "/beta",
   howItWorks: "/how-it-works",
+  getStarted: "/get-started",
   company: "/company",
   contact: "/contact",
   download: "/download",

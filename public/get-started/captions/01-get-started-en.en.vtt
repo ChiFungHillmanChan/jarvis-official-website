@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:03.447
+JARVIS is an AI assistant on your Mac for mail,
+
+2
+00:00:03.447 --> 00:00:05.358
+follow-ups and your calendar.
+
+3
+00:00:05.358 --> 00:00:07.994
+Here is how to set it up in two minutes.
+
+4
+00:00:08.944 --> 00:00:11.898
+The first step is choosing your AI.
+
+5
+00:00:11.898 --> 00:00:16.372
+We recommend JARVIS AI: no API key, you just sign in.
+
+6
+00:00:17.744 --> 00:00:19.822
+Choose Sign in to use JARVIS AI,
+
+7
+00:00:19.822 --> 00:00:23.200
+then sign in to your JARVIS account in your browser.
+
+8
+00:00:23.200 --> 00:00:26.252
+JARVIS then tests that your account can use it.
+
+9
+00:00:27.202 --> 00:00:30.413
+When you see JARVIS AI answered, you are done.
+
+10
+00:00:30.413 --> 00:00:35.230
+Your requests go through JARVIS's server to AI models on AWS Bedrock.
+
+11
+00:00:36.602 --> 00:00:40.136
+Already have an OpenAI, Gemini or Claude API key?
+
+12
+00:00:40.136 --> 00:00:43.958
+You can choose it below and use your own key instead.
+
+13
+00:00:44.908 --> 00:00:48.082
+If your account has no JARVIS AI credit yet,
+
+14
+00:00:48.082 --> 00:00:50.968
+you can top up later in Settings, Usage.
+
+15
+00:00:51.918 --> 00:00:54.268
+Step two: connect Google Calendar.
+
+16
+00:00:54.268 --> 00:00:58.208
+Choose Connect Google and allow Calendar in your browser.
+
+17
+00:00:58.208 --> 00:01:02.010
+JARVIS only adds, moves or cancels events when you ask.
+
+18
+00:01:05.468 --> 00:01:07.781
+Step three: ask JARVIS something.
+
+19
+00:01:07.781 --> 00:01:12.128
+Here are a few examples, like: What's on my calendar tomorrow?
+
+20
+00:01:13.078 --> 00:01:16.666
+In the workspace, choose Assistant at the top right.
+
+21
+00:01:18.978 --> 00:01:20.101
+Type your question.
+
+22
+00:01:20.101 --> 00:01:22.464
+JARVIS checks your calendar and answers,
+
+23
+00:01:22.464 --> 00:01:25.950
+and opens the result in a tab so you can check it yourself.
+
+24
+00:01:36.830 --> 00:01:38.827
+To have JARVIS sort your mail,
+
+25
+00:01:38.827 --> 00:01:42.022
+open Mail next and choose Connect Gmail account.
+
+26
+00:01:42.022 --> 00:01:44.018
+The mail video shows the rest.
+
+27
+00:01:46.280 --> 00:01:46.948
+Questions?
+
+28
+00:01:46.948 --> 00:01:50.684
+Choose Report a problem at the bottom right to email us.

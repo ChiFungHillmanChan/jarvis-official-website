@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.442
+Connections shows which services JARVIS can use.
+
+2
+00:00:07.000 --> 00:00:11.830
+In Settings, Connections: turn Gmail on or off, allow Calendar,
+
+3
+00:00:11.830 --> 00:00:13.900
+add another Google account.
+
+4
+00:00:17.800 --> 00:00:20.878
+Notion connects through Notion's own page.
+
+5
+00:00:20.878 --> 00:00:23.956
+JARVIS only searches and reads your pages.
+
+6
+00:00:28.650 --> 00:00:31.157
+GitHub signs in with a code.
+
+7
+00:00:31.157 --> 00:00:36.798
+JARVIS checks issues and PRs, and opens issues in synced repos.
+
+8
+00:00:41.000 --> 00:00:43.309
+For Obsidian, select your vault.
+
+9
+00:00:43.309 --> 00:00:46.844
+JARVIS reads your notes but does not change them.
+
+10
+00:00:48.400 --> 00:00:52.204
+Every connection is optional; disconnect any time.

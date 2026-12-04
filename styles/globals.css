@@ -651,6 +651,44 @@ summary {
 .prose-section .setup-note {
   font-size: 13px;
 }
+.howto-video {
+  margin: 0;
+}
+.howto-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  border: 1px solid var(--grid-line);
+  background: #000;
+}
+.howto-video figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.howto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 28px;
+  margin-top: 24px;
+}
+.google-steps {
+  list-style: none;
+  padding: 0;
+}
+.google-steps > li {
+  margin-block: 26px;
+}
+.google-steps img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--grid-line);
+}
 .setup-links {
   display: flex;
   flex-wrap: wrap;

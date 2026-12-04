@@ -27,6 +27,8 @@ export function contentSecurityPolicy(nonce?: string): string {
     // The download page reads the release manifest from the production origin,
     // including when it is viewed on a preview deployment.
     "connect-src 'self' https://jarvis-automation.com",
+    // How-to videos stream from the media CDN (lib/constants/media.ts).
+    "media-src 'self' https://d30idga8zqltsa.cloudfront.net",
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",
