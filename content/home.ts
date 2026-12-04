@@ -45,7 +45,7 @@ export const enHome = {
     items: [
       { name: "Gmail", description: "Find messages. Draft emails." },
       { name: "Google Calendar", description: "Check and manage events." },
-      { name: "Notion", description: "Search and create pages." },
+      { name: "Notion", description: "Search and read pages." },
       { name: "GitHub", description: "Catch up on issues and PRs." },
       { name: "Obsidian", description: "Find context in your notes." },
     ],
@@ -198,7 +198,7 @@ export const zhHome: DeepWiden<typeof enHome> = {
     items: [
       { name: "Gmail", description: "搜尋郵件，草擬電郵。" },
       { name: "Google Calendar", description: "查看及管理活動。" },
-      { name: "Notion", description: "搜尋及建立頁面。" },
+      { name: "Notion", description: "搜尋及閱讀頁面。" },
       { name: "GitHub", description: "掌握 Issue 和 PR。" },
       { name: "Obsidian", description: "從筆記中找出所需資料。" },
     ],
