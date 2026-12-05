@@ -68,6 +68,8 @@ export function useWaitlistSubmit({
     role?: string,
     painPoint?: string,
     locale = "en",
+    heardFrom = "",
+    heardFromOther = "",
   ): Promise<SubmissionResult> {
     // The ref closes the gap before React renders the disabled submit button.
     if (inFlight.current) return "ignored";
@@ -83,7 +85,7 @@ export function useWaitlistSubmit({
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, company, role, painPoint, locale, privacyAccepted: true, termsAccepted: true, privacyVersion: PRIVACY_VERSION, termsVersion: TERMS_VERSION }),
+        body: JSON.stringify({ email, company, role, painPoint, heardFrom, heardFromOther, locale, privacyAccepted: true, termsAccepted: true, privacyVersion: PRIVACY_VERSION, termsVersion: TERMS_VERSION }),
       });
       if (res.status === 429) {
         setStatus("error");

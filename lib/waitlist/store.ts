@@ -58,6 +58,8 @@ export async function captureWaitlistSignup(signup: WaitlistInput): Promise<{ cr
   if (signup.role) item.role = { S: signup.role };
   if (signup.painPoint) item.painPoint = { S: signup.painPoint };
   if (signup.locale) item.locale = { S: signup.locale };
+  if (signup.heardFrom) item.heardFrom = { S: signup.heardFrom };
+  if (signup.heardFromOther) item.heardFromOther = { S: signup.heardFromOther };
 
   try {
     await client.send(

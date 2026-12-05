@@ -94,6 +94,8 @@ export async function POST(req: Request) {
           signup: email,
           role: parsed.data.role,
           painPoint: parsed.data.painPoint,
+          heardFrom: parsed.data.heardFrom,
+          heardFromOther: parsed.data.heardFromOther,
         }),
         EMAIL_TIMEOUT_MS,
       ),
