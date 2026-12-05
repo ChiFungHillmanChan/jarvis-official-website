@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/routing";
+import type { HeardFrom } from "@/lib/waitlist/heardFrom";
 
 type UiStrings = {
   nav: {
@@ -30,6 +31,13 @@ type UiStrings = {
     // Shown when /api/waitlist answers consent_required: the policy versions
     // this page was loaded with have since been replaced.
     consentOutdated: string;
+    // Optional "How did you hear about JARVIS?" question on the form.
+    heardFrom: {
+      label: string;
+      choose: string;
+      options: Record<HeardFrom, string>;
+      otherLabel: string;
+    };
   };
   notFound: {
     eyebrow: string;
@@ -76,6 +84,19 @@ const ui: Record<Locale, UiStrings> = {
       rateLimitedHours: "Too many attempts right now. Please try again in about {n} hr.",
       consentOutdated:
         "Our Privacy Policy or Terms were updated after this page loaded. Please reload the page and submit again.",
+      heardFrom: {
+        label: "How did you hear about JARVIS? (optional)",
+        choose: "Choose one",
+        options: {
+          search: "Google or another search engine",
+          github: "GitHub",
+          ai_directory: "AI tools directory or list",
+          social: "Social media",
+          friend: "Friend or colleague",
+          other: "Other",
+        },
+        otherLabel: "Where did you hear about it? (optional)",
+      },
     },
     notFound: {
       eyebrow: "404",
@@ -118,6 +139,19 @@ const ui: Record<Locale, UiStrings> = {
       rateLimitedMinutes: "嘗試次數過多，請於約 {n} 分鐘後再試。",
       rateLimitedHours: "嘗試次數過多，請於約 {n} 小時後再試。",
       consentOutdated: "本頁載入後，我們的私隱政策或條款已有更新。請重新載入本頁後再提交。",
+      heardFrom: {
+        label: "你從哪裏得知 JARVIS？（選填）",
+        choose: "請選擇",
+        options: {
+          search: "搜尋引擎（Google 等）",
+          github: "GitHub",
+          ai_directory: "AI 工具目錄或列表",
+          social: "社交媒體",
+          friend: "朋友或同事",
+          other: "其他",
+        },
+        otherLabel: "請註明來源（選填）",
+      },
     },
     notFound: {
       eyebrow: "404",

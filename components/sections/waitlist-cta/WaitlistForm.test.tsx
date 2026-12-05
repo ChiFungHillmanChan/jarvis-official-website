@@ -12,9 +12,10 @@ vi.mock("next/link", () => ({
 
 const fetchMock = vi.fn();
 
-function renderForm(accept = true) {
+function renderForm(accept = true, locale?: string) {
   const result = render(
     <WaitlistForm
+      locale={locale}
       placeholder="you@company.com"
       submitLabel="Request access"
       submittingLabel="Sending..."
@@ -85,9 +86,11 @@ describe("WaitlistForm honeypot", () => {
       company: "Acme Corp",
       role: "",
       painPoint: "",
+      heardFrom: "",
+      heardFromOther: "",
       privacyAccepted: true,
       termsAccepted: true,
-      privacyVersion: "2026-12-04",
+      privacyVersion: "2026-12-05",
       termsVersion: "2026-12-04",
       locale: "en",
     });
@@ -111,6 +114,86 @@ describe("WaitlistForm honeypot", () => {
     const body = JSON.parse(init.body as string);
     expect(body.role).toBe("Agency owner");
     expect(body.painPoint).toBe("Chasing client replies");
+  });
+
+  it.each([
+    [
+      "en",
+      "How did you hear about JARVIS? (optional)",
+      [
+        "Choose one",
+        "Google or another search engine",
+        "GitHub",
+        "AI tools directory or list",
+        "Social media",
+        "Friend or colleague",
+        "Other",
+      ],
+    ],
+    [
+      "zh-HK",
+      "你從哪裏得知 JARVIS？（選填）",
+      ["請選擇", "搜尋引擎（Google 等）", "GitHub", "AI 工具目錄或列表", "社交媒體", "朋友或同事", "其他"],
+    ],
+  ])("asks how the visitor heard about JARVIS in %s", (locale, label, options) => {
+    renderForm(false, locale);
+    const select = screen.getByLabelText(label);
+    expect(select.tagName).toBe("SELECT");
+    expect(select).not.toBeRequired();
+    expect(select).toHaveValue("");
+    expect(Array.from((select as HTMLSelectElement).options, (o) => o.textContent)).toEqual(options);
+    expect(Array.from((select as HTMLSelectElement).options, (o) => o.value)).toEqual([
+      "",
+      "search",
+      "github",
+      "ai_directory",
+      "social",
+      "friend",
+      "other",
+    ]);
+  });
+
+  it("shows the Other text box only after Other is chosen and sends its answer", async () => {
+    const { container } = renderForm();
+    const select = screen.getByLabelText("How did you hear about JARVIS? (optional)");
+    const otherLabel = "Where did you hear about it? (optional)";
+    expect(screen.queryByLabelText(otherLabel)).toBeNull();
+
+    fireEvent.change(select, { target: { value: "other" } });
+    const other = screen.getByLabelText(otherLabel);
+    expect(other).toHaveAttribute("maxlength", "100");
+    fireEvent.change(other, { target: { value: "A podcast" } });
+    fireEvent.change(screen.getByLabelText("Email address"), {
+      target: { value: "human@example.com" },
+    });
+    fireEvent.submit(container.querySelector("form")!);
+
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const body = JSON.parse(init.body as string);
+    expect(body.heardFrom).toBe("other");
+    expect(body.heardFromOther).toBe("A podcast");
+  });
+
+  it("does not send Other text once a different answer is chosen", async () => {
+    const { container } = renderForm();
+    const select = screen.getByLabelText("How did you hear about JARVIS? (optional)");
+    fireEvent.change(select, { target: { value: "other" } });
+    fireEvent.change(screen.getByLabelText("Where did you hear about it? (optional)"), {
+      target: { value: "A podcast" },
+    });
+    fireEvent.change(select, { target: { value: "github" } });
+    expect(screen.queryByLabelText("Where did you hear about it? (optional)")).toBeNull();
+    fireEvent.change(screen.getByLabelText("Email address"), {
+      target: { value: "human@example.com" },
+    });
+    fireEvent.submit(container.querySelector("form")!);
+
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const body = JSON.parse(init.body as string);
+    expect(body.heardFrom).toBe("github");
+    expect(body.heardFromOther).toBe("");
   });
 
   it("sends an empty decoy field for a real signup", async () => {

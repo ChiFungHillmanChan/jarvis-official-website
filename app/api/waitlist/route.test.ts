@@ -37,7 +37,7 @@ const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 const consent = {
   privacyAccepted: true,
   termsAccepted: true,
-  privacyVersion: "2026-12-04",
+  privacyVersion: "2026-12-05",
   termsVersion: "2026-12-04",
 };
 let records: Map<string, Record<string, AttributeValue>>;
@@ -169,7 +169,7 @@ describe("POST /api/waitlist", () => {
       painPoint: { S: "Follow-ups" },
       locale: { S: "zh-HK" },
       status: { S: "pending" },
-      privacyVersion: { S: "2026-12-04" },
+      privacyVersion: { S: "2026-12-05" },
       termsVersion: { S: "2026-12-04" },
     });
     expect(record.createdAt!.S).toMatch(/^\d{4}-\d{2}-\d{2}T/);
@@ -321,11 +321,55 @@ describe("POST /api/waitlist", () => {
     [{ email: "good@example.com", privacyAccepted: false }, "consent_required"],
     [{ email: "good@example.com", termsVersion: "outdated" }, "consent_required"],
     [{ email: "good@example.com", painPoint: "x".repeat(501) }, "invalid_input"],
+    [{ email: "good@example.com", heardFrom: "billboard" }, "invalid_input"],
   ])("rejects invalid input before persistence: %j", async (body, error) => {
     const res = await post(makeRequest(body));
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error });
     expect(records.size).toBe(0);
+  });
+
+  it("stores how the visitor heard about JARVIS and tells only the owner", async () => {
+    const res = await post(
+      makeRequest({
+        email: "heard@example.com",
+        heardFrom: "other",
+        heardFromOther: `  ${"Podcast ".repeat(20)}`,
+      }),
+    );
+    expect(res.status).toBe(200);
+    const record = records.get("heard@example.com")!;
+    const expectedOther = "Podcast ".repeat(20).slice(0, 100).trim();
+    expect(record.heardFrom).toEqual({ S: "other" });
+    expect(record.heardFromOther).toEqual({ S: expectedOther });
+    // The question does not replace the existing source tag.
+    expect(record.source).toEqual({ S: "website-beta" });
+    expect(notifyMock).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ heardFrom: "other", heardFromOther: expectedOther }),
+    );
+    expect(confirmMock).toHaveBeenCalledExactlyOnceWith({ to: "heard@example.com", locale: undefined });
+  });
+
+  it("stores no answer when the question is left blank", async () => {
+    const res = await post(
+      makeRequest({ email: "blank@example.com", heardFrom: "", heardFromOther: "" }),
+    );
+    expect(res.status).toBe(200);
+    const record = records.get("blank@example.com")!;
+    expect(record.heardFrom).toBeUndefined();
+    expect(record.heardFromOther).toBeUndefined();
+    expect(notifyMock).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ heardFrom: undefined, heardFromOther: undefined }),
+    );
+  });
+
+  it("keeps Other text only with the Other answer", async () => {
+    await post(
+      makeRequest({ email: "search@example.com", heardFrom: "search", heardFromOther: "ignored" }),
+    );
+    const record = records.get("search@example.com")!;
+    expect(record.heardFrom).toEqual({ S: "search" });
+    expect(record.heardFromOther).toBeUndefined();
   });
 
   it("answers the signup before either email is sent", async () => {

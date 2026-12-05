@@ -23,7 +23,7 @@ const workspacePolicy = "https://developers.google.com/workspace/workspace-api-u
 export const enLegal: LegalCopy = {
   privacy: {
     heading: "Privacy Policy",
-    lastUpdated: "Last updated: 4 December 2026 · Version 2026-12-04",
+    lastUpdated: "Last updated: 5 December 2026 · Version 2026-12-05",
     summary: "How we handle website applications, information on your Mac and content sent to connected services.",
     sections: [
       {
@@ -35,7 +35,7 @@ export const enLegal: LegalCopy = {
       {
         id: "website-data",
         title: "2. Beta applications and contact requests",
-        body: "When you apply, we collect your email address, any optional role and workflow information you provide, language preference, submission time, application status, and the time and versions of your privacy acknowledgement and terms acceptance. We use these records to review applications, manage invitations, prevent duplicate applications and contact you about participation. An email address and the required acknowledgements are necessary to process an online application; optional answers are not required.\n\nIf you email us, we receive your address, message and any attachments you choose to send. We use them to respond, provide support and investigate reported problems. Please do not include passwords, API keys or other people’s private messages unless they are necessary and you are authorised to share them.\n\nApplying does not subscribe you to general marketing. Application, invitation and necessary beta service messages are limited to the programme you requested. You can withdraw your application or ask us to stop these messages by contacting us. Any future unrelated marketing requires a separate choice.",
+        body: "When you apply, we collect your email address, any optional role and workflow information you provide, how you heard about JARVIS if you choose to tell us, language preference, submission time, application status, and the time and versions of your privacy acknowledgement and terms acceptance. We use these records to review applications, manage invitations, prevent duplicate applications and contact you about participation. An email address and the required acknowledgements are necessary to process an online application; optional answers are not required.\n\nIf you email us, we receive your address, message and any attachments you choose to send. We use them to respond, provide support and investigate reported problems. Please do not include passwords, API keys or other people’s private messages unless they are necessary and you are authorised to share them.\n\nApplying does not subscribe you to general marketing. Application, invitation and necessary beta service messages are limited to the programme you requested. You can withdraw your application or ask us to stop these messages by contacting us. Any future unrelated marketing requires a separate choice.",
       },
       {
         id: "website-services",
@@ -226,7 +226,7 @@ export const enLegal: LegalCopy = {
 export const zhLegal: LegalCopy = {
   privacy: {
     heading: "私隱政策",
-    lastUpdated: "最後更新：2026 年 12 月 4 日 · 版本 2026-12-04",
+    lastUpdated: "最後更新：2026 年 12 月 5 日 · 版本 2026-12-05",
     summary: "說明我們如何處理網站申請、Mac 上的資料，以及傳送至已連接服務的內容。",
     sections: [
       {
@@ -238,7 +238,7 @@ export const zhLegal: LegalCopy = {
       {
         id: "website-data",
         title: "2. Beta 申請及聯絡資料",
-        body: "提交申請時，我們收集你的電郵地址、自願填寫的職務及工作流程資料、語言偏好、提交時間、申請狀態，以及確認已閱讀私隱政策和接受條款的時間與版本。我們用這些紀錄審核申請、安排邀請、避免重複申請及聯絡你參與測試。電郵地址及表格要求的確認是處理網上申請所需的資料；其他選填答案並非必須。\n\n你電郵聯絡我們時，我們會收到你的地址、訊息及自願提供的附件，並用於回覆、支援及調查問題。除非確有需要且你有權分享，否則請勿提供密碼、API key 或他人的私人訊息。\n\n申請不會自動訂閱一般推廣。我們只會就你申請的計劃發送申請、邀請及必要的 Beta 服務訊息。你可聯絡我們撤回申請或停止這些訊息；日後如有與申請無關的推廣，會另行提供選擇。",
+        body: "提交申請時，我們收集你的電郵地址、自願填寫的職務及工作流程資料、自願提供的得知 JARVIS 途徑、語言偏好、提交時間、申請狀態，以及確認已閱讀私隱政策和接受條款的時間與版本。我們用這些紀錄審核申請、安排邀請、避免重複申請及聯絡你參與測試。電郵地址及表格要求的確認是處理網上申請所需的資料；其他選填答案並非必須。\n\n你電郵聯絡我們時，我們會收到你的地址、訊息及自願提供的附件，並用於回覆、支援及調查問題。除非確有需要且你有權分享，否則請勿提供密碼、API key 或他人的私人訊息。\n\n申請不會自動訂閱一般推廣。我們只會就你申請的計劃發送申請、邀請及必要的 Beta 服務訊息。你可聯絡我們撤回申請或停止這些訊息；日後如有與申請無關的推廣，會另行提供選擇。",
       },
       {
         id: "website-services",

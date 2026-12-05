@@ -3,6 +3,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { getUiFor } from "@/content/ui";
+import { HEARD_FROM_VALUES, MAX_HEARD_FROM_OTHER_LENGTH } from "@/lib/waitlist/heardFrom";
 import { useWaitlistSubmit } from "./useWaitlistSubmit";
 import { WaitlistSuccess } from "./WaitlistSuccess";
 
@@ -40,6 +42,9 @@ export function WaitlistForm({
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
   const [painPoint, setPainPoint] = useState("");
+  const [heardFrom, setHeardFrom] = useState("");
+  const [heardFromOther, setHeardFromOther] = useState("");
+  const heardFromCopy = getUiFor(locale).waitlist.heardFrom;
   // Honeypot. /api/waitlist reads this field off the raw payload and answers a
   // filled one with a normal success response without sending anything.
   const [company, setCompany] = useState("");
@@ -72,7 +77,15 @@ export function WaitlistForm({
           consentRef.current?.focus();
           return;
         }
-        const result = await submit(email, company, role, painPoint, locale);
+        const result = await submit(
+          email,
+          company,
+          role,
+          painPoint,
+          locale,
+          heardFrom,
+          heardFrom === "other" ? heardFromOther : "",
+        );
         if (result === "invalid") setEmailFocusRequest((n) => n + 1);
         else if (result === "error") errorRef.current?.focus();
       }}
@@ -142,6 +155,43 @@ export function WaitlistForm({
             className={fieldClass}
           />
         </div>
+      </div>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <label htmlFor={`${formId}-heard`} className={labelClass}>
+            {heardFromCopy.label}
+          </label>
+          <select
+            id={`${formId}-heard`}
+            value={heardFrom}
+            disabled={isSubmitting}
+            onChange={(e) => setHeardFrom(e.target.value)}
+            className={fieldClass}
+          >
+            <option value="">{heardFromCopy.choose}</option>
+            {HEARD_FROM_VALUES.map((value) => (
+              <option key={value} value={value}>
+                {heardFromCopy.options[value]}
+              </option>
+            ))}
+          </select>
+        </div>
+        {heardFrom === "other" && (
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <label htmlFor={`${formId}-heard-other`} className={labelClass}>
+              {heardFromCopy.otherLabel}
+            </label>
+            <input
+              id={`${formId}-heard-other`}
+              type="text"
+              maxLength={MAX_HEARD_FROM_OTHER_LENGTH}
+              value={heardFromOther}
+              disabled={isSubmitting}
+              onChange={(e) => setHeardFromOther(e.target.value)}
+              className={fieldClass}
+            />
+          </div>
+        )}
       </div>
       <div className="policy-consent">
         <div className="policy-consent-row">
