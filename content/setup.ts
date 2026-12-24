@@ -36,8 +36,8 @@ const en: SetupCopy = {
   stepsTitle: "From your first conversation to an email workflow",
   steps: [
     {
-      title: "Request beta access and install JARVIS",
-      body: "Join the waitlist to request access. If you already have beta access, use the download page to get the current macOS build. Open JARVIS and follow the onboarding steps.",
+      title: "Download and install JARVIS",
+      body: "Download JARVIS from the download page, open the disk image and drag JARVIS to Applications. Open JARVIS and follow the setup steps.",
       note: "JARVIS has not yet completed Google verification. When you connect a Google account, during setup or in the email workspace, Google first shows “Google hasn’t verified this app”. To continue, choose Advanced, then the link to continue to JARVIS, and review the access requested before you allow it. Until verification is complete, only a limited number of Google accounts can connect; if Google refuses the sign-in, contact us.",
     },
     {
@@ -89,8 +89,8 @@ const en: SetupCopy = {
   },
   next: {
     title: "Start with a real task from your day.",
-    body: "Request beta access and tell us which task, inbox or project you want help with. Already a tester? Get the current macOS build and follow the steps above.",
-    requestLabel: "Request beta access",
+    body: "Download JARVIS and try it on one real task from today.",
+    requestLabel: "Get started",
     downloadLabel: "Download for Mac",
     privacyLabel: "Read our privacy policy",
     securityLabel: "Read about security",
@@ -114,8 +114,8 @@ const zhHk: SetupCopy = {
   stepsTitle: "從第一次對話到電郵工作流程",
   steps: [
     {
-      title: "申請 Beta 資格並安裝 JARVIS",
-      body: "加入候補名單以申請試用。如果你已有 Beta 使用資格，可以前往下載頁取得目前的 macOS 版本。開啟 JARVIS，然後按照首次設定指引操作。",
+      title: "下載並安裝 JARVIS",
+      body: "在下載頁下載 JARVIS，開啟磁碟映像檔，再將 JARVIS 拖到「應用程式」資料夾。開啟 JARVIS，然後按照設定指引操作。",
       note: "JARVIS 尚未完成 Google 驗證。在設定導引或電郵工作區連接 Google 帳戶時，Google 會先顯示應用程式未經驗證的警告。如要繼續，請選擇「進階」（Advanced），再選擇前往 JARVIS 的連結，並在允許前核對所要求的存取權限。完成驗證前，可連接的 Google 帳戶數目有限；如 Google 拒絕登入，請聯絡我們。",
     },
     {
@@ -167,8 +167,8 @@ const zhHk: SetupCopy = {
   },
   next: {
     title: "由今天的一項實際工作開始。",
-    body: "申請 Beta 試用，告訴我們你希望在哪項工作、信箱或項目上獲得協助。如果你已是測試者，可以下載目前的 macOS 版本，按以上步驟開始。",
-    requestLabel: "申請 Beta 試用",
+    body: "下載 JARVIS，由今天的一項實際工作開始。",
+    requestLabel: "快速入門",
     downloadLabel: "下載 Mac 版本",
     privacyLabel: "閱讀私隱政策",
     securityLabel: "了解安全措施",

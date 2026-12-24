@@ -22,7 +22,6 @@ export function FooterLinks({ locale }: { locale: string }) {
       links: [
         { label: ui.nav.company, href: localePath(locale, "/company") },
         { label: ui.nav.contact, href: localePath(locale, "/contact") },
-        { label: ui.nav.requestAccess, href: localePath(locale, "/beta") },
       ],
     },
   ];

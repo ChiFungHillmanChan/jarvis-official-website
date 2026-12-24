@@ -14,7 +14,7 @@ export async function HomeHero() {
         <h1 id="hero-heading">{home.hero.title}</h1>
         <p className="hero-description">{home.hero.sub}</p>
         <div className="hero-actions">
-          <Button href={`/${locale}/beta`}>{home.hero.primaryCta}</Button>
+          <Button href={`/${locale}/download`}>{home.hero.primaryCta}</Button>
           <Link className="quiet-link" href={`/${locale}/demo`}>{home.hero.secondaryCta}</Link>
         </div>
         <p className="availability">{home.hero.availability}</p>
