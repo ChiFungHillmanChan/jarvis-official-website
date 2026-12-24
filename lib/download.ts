@@ -59,6 +59,11 @@ export async function fetchLatestRelease(): Promise<{
   }
 }
 
-export function isMacOs(userAgent: string): boolean {
-  return /Mac OS X|Macintosh/i.test(userAgent);
+// iPhone, iPad and iPod user agents say "like Mac OS X", and an iPad in desktop
+// mode sends a Macintosh user agent; a Mac has no touch screen, so more than one
+// touch point (navigator.maxTouchPoints) means it is an iPad. A browser that
+// does not report touch points still counts as a Mac.
+export function isMacOs(userAgent: string, maxTouchPoints: number): boolean {
+  if (/iPhone|iPad|iPod/i.test(userAgent)) return false;
+  return /Mac OS X|Macintosh/i.test(userAgent) && !(maxTouchPoints > 1);
 }

@@ -28,6 +28,8 @@ type GetStartedCopy = {
     title: string;
     intro: string;
     steps: readonly { caption: string; image: string; alt: string; width: number; height: number }[];
+    // The page puts the support address (help.emailLabel) between the two parts.
+    refused: { before: string; after: string };
     after: string;
   };
   videos: {
@@ -61,12 +63,12 @@ const en: GetStartedCopy = {
     },
     {
       title: "Choose JARVIS AI and sign in",
-      body: "Open JARVIS. The first setup step is Choose your AI. Choose Sign in to use JARVIS AI and sign in with Google in your browser. JARVIS then sends a short test message to check that your account works.",
+      body: "Open JARVIS. The first setup step is Choose your AI. Choose Sign in to use JARVIS AI and sign in with Google or email in your browser. JARVIS then sends a short test message to check that your account works.",
       note: "Already have an OpenAI, Claude or Gemini API key? You can choose it in the same step and use your own key instead.",
     },
     {
-      title: "Get credit for JARVIS AI",
-      body: "If your new account has no credit yet, choose Request free test credit. During the beta we review each request by hand and email you when the credit is added. You can also top up at any time in Settings, under Usage.",
+      title: "Start with free JARVIS AI credit",
+      body: "A new account currently starts with free JARVIS AI credit, valid for 30 days. If your account shows no credit, choose Request free test credit in the same setup step. We review each request and reply by email. You can also top up at any time in Settings, under Usage.",
     },
     {
       title: "Connect Google",
@@ -92,6 +94,10 @@ const en: GetStartedCopy = {
       { caption: "4. Choose Continue.", alt: "Google consent screen with all boxes ticked and the Continue button highlighted", ...googleImages[3] },
       { caption: "5. When you see Connected to JARVIS, close the tab. JARVIS comes back to the front.", alt: "Browser tab saying Connected to JARVIS", ...googleImages[4] },
     ],
+    refused: {
+      before: "If Google refuses the sign-in instead of showing this warning, email us at ",
+      after: " and we will help.",
+    },
     after:
       "You can remove JARVIS’s access at any time at myaccount.google.com/connections: choose JARVIS, then Delete all.",
   },
@@ -134,12 +140,12 @@ const zhHk: GetStartedCopy = {
     },
     {
       title: "選擇 JARVIS AI 並登入",
-      body: "開啟 JARVIS，設定的第一步是「選擇你的 AI」。按「登入以使用 JARVIS AI」，再在瀏覽器以 Google 登入。JARVIS 隨後會傳送一則簡短的測試訊息，確認你的帳戶可以使用。",
+      body: "開啟 JARVIS，設定的第一步是「選擇你的 AI」。按「登入以使用 JARVIS AI」，再在瀏覽器以 Google 或電郵登入。JARVIS 隨後會傳送一則簡短的測試訊息，確認你的帳戶可以使用。",
       note: "如你已有 OpenAI、Claude 或 Gemini 的 API 密鑰，亦可在同一步驟選擇，改用自己的密鑰。",
     },
     {
-      title: "取得 JARVIS AI 額度",
-      body: "如新帳戶未有額度，請按「申請免費測試額度」。Beta 期間，我們會逐一人手審核申請，額度加入後會以電郵通知你。你亦可隨時在「設定」的「用量」增值。",
+      title: "以免費 JARVIS AI 額度開始",
+      body: "新帳戶目前可獲免費 JARVIS AI 起始額度，有效期 30 日。如帳戶顯示沒有額度，請在同一設定步驟按「申請免費測試額度」；我們會逐一審核，並以電郵回覆。你亦可隨時在「設定」的「用量」增值。",
     },
     {
       title: "連接 Google",
@@ -165,6 +171,10 @@ const zhHk: GetStartedCopy = {
       { caption: "4. 按「Continue」（繼續）。", alt: "Google 授權畫面，所有方格已勾選，Continue 按鈕已標示", ...googleImages[3] },
       { caption: "5. 看到「已連接 JARVIS」後，即可關閉分頁，JARVIS 會回到前景。", alt: "瀏覽器分頁顯示已連接 JARVIS", ...googleImages[4] },
     ],
+    refused: {
+      before: "如 Google 沒有顯示此警告，而是拒絕登入，請電郵至 ",
+      after: "，我們會協助你。",
+    },
     after:
       "你可隨時在 myaccount.google.com/connections 移除 JARVIS 的存取權：選擇 JARVIS，再按「Delete all」。",
   },

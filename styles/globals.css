@@ -504,72 +504,6 @@ summary {
   line-height: 1.85;
   color: var(--text-secondary);
 }
-.access-section {
-  background: #f3f6f6;
-}
-.access-layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 95px;
-  align-items: center;
-}
-.access-layout h2 {
-  font-size: 44px;
-}
-.access-layout > div > p {
-  max-width: 415px;
-  color: var(--text-secondary);
-  font-size: 15px;
-  line-height: 1.8;
-  margin-top: 22px;
-}
-.access-layout .existing-tester {
-  font-size: 12px;
-  margin-top: 28px;
-}
-.existing-tester .text-link {
-  font-size: 13px;
-}
-.access-form {
-  padding: 30px;
-  background: white;
-  border: 1px solid #e5eaeb;
-  border-radius: 13px;
-}
-.access-form h3 {
-  font-size: 20px;
-  margin-bottom: 22px;
-}
-.access-form form > div {
-  flex-direction: column;
-}
-.access-form form {
-  gap: 12px;
-}
-.access-form form input {
-  border-radius: 7px;
-  min-width: 0;
-  background: #fafbfb;
-  font-size: 13px;
-  padding: 13px 14px;
-}
-.access-form form > div:first-of-type {
-  flex-direction: column;
-}
-.access-form form button {
-  border-radius: 7px;
-}
-.access-form form > p {
-  min-height: 0;
-}
-.access-form .consent-note {
-  font-size: 11px;
-  line-height: 1.7;
-  margin-top: 14px;
-}
-.consent-note a {
-  text-decoration: underline;
-}
 .page-shell {
   max-width: 860px;
   margin-inline: auto;
@@ -729,13 +663,9 @@ summary {
   .feature-prompt {
     font-size: 11px;
   }
-  .access-layout,
   .faq-layout,
   .company-layout {
     gap: 50px;
-  }
-  .access-form {
-    padding: 24px;
   }
 }
 @media (max-width: 767px) {
@@ -826,7 +756,6 @@ summary {
   .setup-layout,
   .privacy-layout,
   .faq-layout,
-  .access-layout,
   .company-layout {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -853,9 +782,6 @@ summary {
   }
   .faq-list summary {
     font-size: 14px;
-  }
-  .access-form {
-    padding: 24px;
   }
   .page-shell {
     padding: 55px 24px 70px;

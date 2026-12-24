@@ -20,6 +20,20 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // The /beta page and its access form are gone; old links land on the download page.
+  // Redirects run before proxy.ts, which first sends a bare /beta to /en/beta.
+  async redirects() {
+    return [
+      { source: "/en/beta", destination: "/en/download", permanent: true },
+      { source: "/zh-HK/beta", destination: "/zh-HK/download", permanent: true },
+      // The September 2026 user guide PDF described the closed beta and was removed.
+      {
+        source: "/JARVIS-User-Guide-zh-HK.pdf",
+        destination: "/zh-HK/get-started",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default withNextIntl(nextConfig);

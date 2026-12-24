@@ -38,7 +38,7 @@ const en: PricingCopy = {
       "Gmail and Google Calendar on one Google account",
       "Chat and voice with the assistant",
       "Mail sorting and daily briefings",
-      "Use your own AI API keys, or JARVIS AI with top-ups",
+      "JARVIS AI, currently with free starting credit for a new account (valid for 30 days), then top-ups; or your own AI API keys",
     ],
   },
   pro: {
@@ -84,7 +84,7 @@ const zhHk: PricingCopy = {
       "一個 Google 帳戶的 Gmail 及 Google 日曆",
       "以文字或語音與 AI 助理對話",
       "郵件分類及每日簡報",
-      "使用自己的 AI API 密鑰，或增值使用 JARVIS AI",
+      "JARVIS AI：新帳戶目前可獲免費起始額度（有效期 30 日），其後可增值；亦可使用自己的 AI API 密鑰",
     ],
   },
   pro: {

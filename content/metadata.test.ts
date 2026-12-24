@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { baseMetadata, buildAlternates, buildOpenGraph, buildPageMetadata, buildSiteVerification, getRouteMetadata } from "./metadata";
 import { routes } from "@/lib/constants/routes";
+import manifest from "@/app/manifest";
 
 const locales = ["en", "zh-HK"] as const;
 
@@ -83,9 +86,9 @@ describe("route metadata locale parity", () => {
     }
   });
 
-  it("gives each new discovery and signup page a localized canonical and social identity", () => {
+  it("gives each discovery page and the download page a localized canonical and social identity", () => {
     for (const locale of locales) {
-      for (const key of ["product", "demo", "beta"] as const) {
+      for (const key of ["product", "demo", "download"] as const) {
         const metadata = buildPageMetadata(locale, key);
         const route = getRouteMetadata(locale)[key];
         expect(metadata.title).toEqual({ absolute: route.title });
@@ -115,6 +118,43 @@ describe("route metadata locale parity", () => {
     expect(baseMetadata).toMatchObject({
       robots: { index: true, follow: true, googleBot: { "max-image-preview": "large" } },
     });
+  });
+});
+
+describe("search and share text for an openly available product", () => {
+  // Anyone can download JARVIS. Search results, share cards and the manifest
+  // are cached long after a page changes, so none of them may describe a beta,
+  // an application, an invitation or a waiting list.
+  const gated = /\bbeta\b|wait(?:ing )?list|request access|\bapply\b|\bapplications?\b|invitation|onboarding place|\btesters?\b|試用資格|參與試用|申請|候補|輪候|邀請|名額|測試者/i;
+
+  it("has no entry for the retired beta page", () => {
+    for (const locale of locales) {
+      expect(getRouteMetadata(locale)).not.toHaveProperty("beta");
+    }
+  });
+
+  it("describes no route, share image or manifest as gated", () => {
+    for (const locale of locales) {
+      for (const route of Object.values(getRouteMetadata(locale))) {
+        expect(`${route.title}\n${route.description}`).not.toMatch(gated);
+      }
+    }
+    for (const image of baseMetadata.openGraph.images) expect(image.alt).not.toMatch(gated);
+    expect(manifest().description).not.toMatch(gated);
+  });
+
+  it("speaks of website submissions only as past records, now that the site has no form", () => {
+    expect(getRouteMetadata("en").privacy.description).toContain("past website submissions");
+    expect(getRouteMetadata("zh-HK").privacy.description).toContain("過往的網站提交資料");
+  });
+
+  it("names the supported Macs on the share image, in its alt text and in the manifest", () => {
+    // The image is drawn in a route handler, which cannot export its text.
+    const drawn = readFileSync(join(process.cwd(), "app/social-image.png/route.tsx"), "utf8");
+    expect(drawn).toContain("For Apple Silicon Macs");
+    expect(drawn).not.toMatch(gated);
+    expect(baseMetadata.openGraph.images[0]?.alt).toContain("For Apple Silicon Macs");
+    expect(manifest().description).toContain("Apple Silicon Macs");
   });
 });
 

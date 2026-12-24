@@ -5,6 +5,8 @@ import { NextRequest } from "next/server";
 import { tryToParsePath } from "next/dist/lib/try-to-parse-path";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 import proxy, { config } from "./proxy";
+import nextConfig from "./next.config";
+import { routing } from "./i18n/routing";
 import { PROXY_SKIPPED_PATHS } from "./lib/security/headers";
 
 function nonceOf(policy: string | null): string | undefined {
@@ -37,7 +39,7 @@ describe("proxy", () => {
       "/en",
       "/zh-HK/download",
       "/en/payment/success",
-      "/api/waitlist",
+      "/api/example",
       "/latest.json",
       "/_next/static/chunks/app.js",
       "/_next/image",
@@ -47,6 +49,59 @@ describe("proxy", () => {
 
     for (const path of paths) {
       expect([path, proxied.test(path) !== (skipped(path) !== false)]).toEqual([path, true]);
+    }
+  });
+});
+
+describe("links to the removed /beta page", () => {
+  // The next.config redirect a path meets, matched the way Next.js matches sources.
+  async function redirectFor(path: string) {
+    const rules = (await nextConfig.redirects?.()) ?? [];
+    return rules.find(({ source }) => getPathMatch(source, { strict: true })(path) !== false);
+  }
+
+  it("permanently redirects each locale to its own download page", async () => {
+    for (const locale of routing.locales) {
+      expect([locale, await redirectFor(`/${locale}/beta`)]).toEqual([
+        locale,
+        { source: `/${locale}/beta`, destination: `/${locale}/download`, permanent: true },
+      ]);
+    }
+  });
+
+  it("sends the removed user guide PDF to the Chinese setup steps", async () => {
+    expect(await redirectFor("/JARVIS-User-Guide-zh-HK.pdf")).toEqual({
+      source: "/JARVIS-User-Guide-zh-HK.pdf",
+      destination: "/zh-HK/get-started",
+      permanent: true,
+    });
+  });
+
+  it("takes /beta without a locale to the download page in two hops", async () => {
+    const first = proxy(new NextRequest("http://localhost/beta"));
+    const firstHop = new URL(first.headers.get("location") ?? "", "http://localhost");
+
+    expect(first.status).toBe(307);
+    expect(firstHop.pathname).toBe("/en/beta");
+    expect(await redirectFor(firstHop.pathname)).toMatchObject({
+      destination: "/en/download",
+      permanent: true,
+    });
+  });
+
+  it("redirects nothing else", async () => {
+    const paths = [
+      "/beta",
+      "/en",
+      "/en/download",
+      "/zh-HK/download",
+      "/en/beta/apply",
+      "/en/betas",
+      "/fr/beta",
+    ];
+
+    for (const path of paths) {
+      expect([path, await redirectFor(path)]).toEqual([path, undefined]);
     }
   });
 });

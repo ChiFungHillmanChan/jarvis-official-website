@@ -45,11 +45,11 @@ export const enHome = {
     items: [
       { name: "Gmail", description: "Find messages. Draft emails." },
       { name: "Google Calendar", description: "Check and manage events." },
-      { name: "Notion", description: "Search and read pages." },
-      { name: "GitHub", description: "Catch up on issues and PRs." },
-      { name: "Obsidian", description: "Find context in your notes." },
+      { name: "Notion", description: "Search and read pages. Needs Pro." },
+      { name: "GitHub", description: "Catch up on issues and PRs. Needs Pro." },
+      { name: "Obsidian", description: "Find context in your notes. Needs Pro." },
     ],
-    note: "Connections are optional. Each service needs its own setup and permissions.",
+    note: "Connections are optional. Each service needs its own setup and permissions. Notion, GitHub and Obsidian need Pro.",
   },
   setup: {
     title: "A useful start.\nOn your terms.",
@@ -81,7 +81,7 @@ export const enHome = {
       },
       {
         title: "Your choice of AI",
-        body: "Choose one AI and JARVIS uses only that one, with your own key or a local model. Relevant email content, instructions and memories go to the AI you choose, and only if it does not train on email: OpenAI, Claude, AWS Bedrock, a local model, or Gemini with billing enabled. Local storage does not mean offline processing.",
+        body: "Choose one AI and JARVIS uses only that one: JARVIS AI, a provider you connect with your own key, or a local model. Relevant email content, instructions and memories go to the AI you choose, and only if it does not train on email: JARVIS AI, OpenAI, Claude, AWS Bedrock, a local model, or Gemini with billing enabled. With JARVIS AI, requests go through our server to AI models on AWS Bedrock. Local storage does not mean offline processing.",
       },
       {
         title: "You stay in control",
@@ -118,7 +118,7 @@ export const enHome = {
       {
         question: "Do I need my own AI API key?",
         answer:
-          "No. Sign in to use JARVIS AI, our own hosted AI service, with no API key. Its usage comes out of your JARVIS AI credit: top-ups, the usage included with Pro, or test credit we approve on request. You can instead use your own API key for the AI you choose, such as OpenAI, Gemini, Claude, Kimi, Qwen or another OpenAI-compatible service, or a local Ollama model with no key; that provider’s usage charges are separate from JARVIS. The email workspace can also use your own AWS Bedrock configuration.",
+          "No. Sign in to use JARVIS AI, our own hosted AI service, with no API key. Its usage comes out of your JARVIS AI credit. A new account currently starts with free JARVIS AI credit, valid for 30 days; after that, credit comes from top-ups or the usage included with Pro. You can instead use your own API key for the AI you choose, such as OpenAI, Gemini, Claude, Kimi, Qwen or another OpenAI-compatible service, or a local Ollama model with no key; that provider’s usage charges are separate from JARVIS. The email workspace can also use your own AWS Bedrock configuration.",
       },
       {
         question: "Does everything stay on my Mac?",
@@ -138,18 +138,12 @@ export const enHome = {
       {
         question: "How do I get JARVIS, and what does it cost?",
         answer:
-          "Download JARVIS from the Download page; there is no waiting list. JARVIS is free to download. Pro is a monthly plan that you upgrade to inside the app; the Pricing page lists what each plan includes. If you use your own API key, that provider’s usage charges are separate.",
+          "Download JARVIS from the Download page. JARVIS is free to download. Pro is a monthly plan that you upgrade to inside the app; the Pricing page lists what each plan includes. If you use your own API key, that provider’s usage charges are separate.",
       },
     ],
   },
   access: {
-    title: "Make room for\na better working day.",
-    sub: "Join the private beta, currently available for macOS. Tell us a little about your work, and help shape what JARVIS takes care of next.",
-    note: "Already have beta access?",
-    download: "Download for Mac",
     contactLinkLabel: "Contact the company",
-    privacyNote: "We’ll use your details to respond to your request and send beta updates.",
-    privacyLinkLabel: "Privacy policy",
   },
 } as const;
 
@@ -198,11 +192,11 @@ export const zhHome: DeepWiden<typeof enHome> = {
     items: [
       { name: "Gmail", description: "搜尋郵件，草擬電郵。" },
       { name: "Google Calendar", description: "查看及管理活動。" },
-      { name: "Notion", description: "搜尋及閱讀頁面。" },
-      { name: "GitHub", description: "掌握 Issue 和 PR。" },
-      { name: "Obsidian", description: "從筆記中找出所需資料。" },
+      { name: "Notion", description: "搜尋及閱讀頁面。須升級 Pro。" },
+      { name: "GitHub", description: "掌握 Issue 和 PR。須升級 Pro。" },
+      { name: "Obsidian", description: "從筆記中找出所需資料。須升級 Pro。" },
     ],
-    note: "所有連結均屬自選，每項服務需獨立設定及授權。",
+    note: "所有連結均屬自選，每項服務需獨立設定及授權。Notion、GitHub 及 Obsidian 須升級 Pro。",
   },
   setup: {
     title: "由你決定，\n如何開始。",
@@ -231,7 +225,7 @@ export const zhHome: DeepWiden<typeof enHome> = {
       },
       {
         title: "AI 供應商，由你選擇",
-        body: "選擇一個 AI，JARVIS 就只使用這個 AI，以你自己的金鑰或本機模型運作。相關郵件、指示及記憶會傳送至你選擇的 AI，但只限不會以電郵訓練模型的 AI：OpenAI、Claude、AWS Bedrock、本機模型，或已啟用付費的 Gemini。本機儲存不等於離線處理。",
+        body: "選擇一個 AI，JARVIS 就只使用這個 AI：JARVIS AI、以你自己的金鑰連接的供應商，或本機模型。相關郵件、指示及記憶會傳送至你選擇的 AI，但只限不會以電郵訓練模型的 AI：JARVIS AI、OpenAI、Claude、AWS Bedrock、本機模型，或已啟用付費的 Gemini。使用 JARVIS AI 時，請求會經我們的伺服器傳送至 AWS Bedrock 上的 AI 模型。本機儲存不等於離線處理。",
       },
       {
         title: "決定權始終在你手上",
@@ -268,7 +262,7 @@ export const zhHome: DeepWiden<typeof enHome> = {
       {
         question: "我需要自己的 AI API 金鑰嗎？",
         answer:
-          "不需要。你可以登入後使用我們自家的代管 AI 服務 JARVIS AI，無須 API 金鑰；用量從你的 JARVIS AI 額度扣除，額度來自增值、Pro 每月包含的用量，或經申請並由我們批核的測試額度。你亦可以使用自己的 API 金鑰連接所選的 AI，例如 OpenAI、Gemini、Claude、Kimi、Qwen 或其他兼容 OpenAI 格式的服務，或使用無須金鑰的本機 Ollama 模型；該供應商的用量費用與 JARVIS 分開計算。電郵工作區亦支援你自己的 AWS Bedrock 設定。",
+          "不需要。你可以登入後使用我們自家的代管 AI 服務 JARVIS AI，無須 API 金鑰；用量從你的 JARVIS AI 額度扣除。新帳戶目前可獲免費 JARVIS AI 起始額度，有效期 30 日；其後的額度來自增值或 Pro 每月包含的用量。你亦可以使用自己的 API 金鑰連接所選的 AI，例如 OpenAI、Gemini、Claude、Kimi、Qwen 或其他兼容 OpenAI 格式的服務，或使用無須金鑰的本機 Ollama 模型；該供應商的用量費用與 JARVIS 分開計算。電郵工作區亦支援你自己的 AWS Bedrock 設定。",
       },
       {
         question: "所有資料都會留在我的 Mac 嗎？",
@@ -288,17 +282,11 @@ export const zhHome: DeepWiden<typeof enHome> = {
       {
         question: "如何取得 JARVIS？費用是多少？",
         answer:
-          "在下載頁下載 JARVIS 即可，無須申請或輪候。JARVIS 可免費下載。Pro 為按月收費的方案，可在 App 內升級；各方案包括的功能列於價格頁。如使用自己的 API 密鑰，該供應商的用量費用另計。",
+          "在下載頁下載 JARVIS 即可。JARVIS 可免費下載。Pro 為按月收費的方案，可在 App 內升級；各方案包括的功能列於價格頁。如使用自己的 API 密鑰，該供應商的用量費用另計。",
       },
     ],
   },
   access: {
-    title: "為更好的工作日，\n留一點空間。",
-    sub: "申請私人 Beta 試用，目前版本適用於 macOS。告訴我們你的工作情況，一起決定 JARVIS 下一步可以幫忙處理甚麼。",
-    note: "已取得 Beta 試用資格？",
-    download: "下載 Mac 版本",
     contactLinkLabel: "聯絡公司",
-    privacyNote: "我們會使用你提供的資料回覆申請及發送 Beta 更新。",
-    privacyLinkLabel: "私隱政策",
   },
 };

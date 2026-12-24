@@ -23,7 +23,7 @@ function renderMenu() {
   return render(
     <MobileMenu
       links={[{ label: "Company", href: "/en/company" }]}
-      requestAccessLabel="Request access"
+      downloadCtaLabel="Download for Mac"
       openLabel="Open menu"
       closeLabel="Close menu"
       locale="en"
@@ -69,7 +69,7 @@ describe("MobileMenu", () => {
     renderMenu();
     const toggle = screen.getByRole("button", { name: "Open menu" });
     fireEvent.click(toggle);
-    const lastLink = screen.getByRole("link", { name: "Request access" });
+    const lastLink = screen.getByRole("link", { name: "Download for Mac" });
     lastLink.focus();
     fireEvent.keyDown(document, { key: "Tab" });
     expect(toggle).toHaveFocus();
@@ -77,7 +77,16 @@ describe("MobileMenu", () => {
     expect(lastLink).toHaveFocus();
   });
 
-  it.each(["Company", "Switch to 繁體中文", "Request access"])(
+  it("sends the download button to the download page in the visitor's locale", () => {
+    renderMenu();
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    expect(screen.getByRole("link", { name: "Download for Mac" })).toHaveAttribute(
+      "href",
+      "/en/download",
+    );
+  });
+
+  it.each(["Company", "Switch to 繁體中文", "Download for Mac"])(
     "closes and restores scrolling when %s is selected",
     (label) => {
       const { container } = renderMenu();

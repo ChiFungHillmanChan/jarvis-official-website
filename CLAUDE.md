@@ -8,7 +8,6 @@ The product lives at `../jarvis-ai-assistant/`.
 - Next.js 16 (App Router) with React 19
 - Tailwind CSS v4
 - next-intl for i18n (English + Traditional Chinese)
-- Resend for waitlist confirmation emails
 - Deployed on Vercel
 
 ## Quick Start
@@ -21,14 +20,13 @@ npm run dev
 ```
 app/              # Next.js App Router (i18n via [locale] segment)
   [locale]/       # Locale-specific pages (home, company, contact, privacy, terms, security)
-  api/waitlist/   # Waitlist signup API route
 components/       # React components
   layout/         # Nav, Footer
-  sections/       # Page sections (hero, demo, waitlist, trust, etc.)
+  sections/       # Page sections (hero, demo, trust, etc.)
   seo/            # JSON-LD structured data
   ui/             # Reusable UI primitives
 content/          # Marketing copy, translations, metadata
-lib/              # Constants, utils, validation, email (Resend)
+lib/              # Constants, utils, SEO, security headers, legal constants
 i18n/             # next-intl routing and request config
 public/           # Static assets (demo videos, favicons, OG image)
 ```

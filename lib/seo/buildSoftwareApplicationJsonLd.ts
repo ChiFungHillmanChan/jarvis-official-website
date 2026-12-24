@@ -22,8 +22,8 @@ export function buildSoftwareApplicationJsonLd(locale = "en") {
     softwareVersion: company.productVersion,
     url: `${siteUrl}/${normalized}/product`,
     image: `${siteUrl}/social-image.png`,
-    // The download page, not the contact form. localePrefix is "always", so the
-    // canonical form carries the locale segment.
+    // The download page. localePrefix is "always", so the canonical form carries
+    // the locale segment.
     downloadUrl: `${siteUrl}/${normalized}/download`,
     // No invented pricing or ratings to manufacture a rich-result appearance.
     publisher: { "@id": `${siteUrl}/#organization` },
