@@ -6,7 +6,7 @@ import { copy as zhHk } from "./copy.zh-hk";
 import { getRouteMetadata } from "./metadata";
 import { getSetupCopy } from "./setup";
 import type { LegalPageCopy } from "./legal";
-import { PRIVACY_VERSION, TERMS_VERSION } from "@/lib/waitlist/policy";
+import { PRIVACY_VERSION, TERMS_VERSION } from "@/lib/legal/policy";
 import manifest from "@/app/manifest";
 
 type PolicyCopy = {
@@ -33,12 +33,16 @@ describe("privacy policy: actual processors and consent", () => {
       localAnalysis: /local Ollama analysis[^.]*supported/i,
       noAutomaticFallback: /email analysis does not automatically switch/i,
       noZeroRetention: /does not guarantee zero provider retention/i,
-      conditionalEmail: /where application email notifications are enabled[^.]*Resend/i,
-      noStoredIp: /application record does not include[^.]*IP address[^.]*user-agent/i,
+      conditionalEmail: /where application email notifications were enabled while the form was open, Resend processed/i,
+      decemberEmail: /Resend also delivered the emails we sent to applicants in December 2026 to tell them that they could download JARVIS/,
+      availabilityEmail: /If we email past applicants to tell them that JARVIS is available, Resend processes/,
+      noStoredIp: /application records do not include[^.]*IP address[^.]*user-agent/i,
+      formClosed: /application form closed on 24 December 2026, and the website no longer accepts applications/,
       consentRecord: /time and versions[^.]*privacy acknowledgement[^.]*terms acceptance/i,
-      noMarketing: /applying does not subscribe you to general marketing/i,
-      noCharge: /applying for beta access does not[^.]*authorise a charge/i,
+      noMarketing: /past application does not subscribe you to general marketing/i,
+      noCharge: /Downloading JARVIS or creating an account does not purchase a subscription or authorise a charge/,
       limitedRetention: /only while needed[^.]*request[^.]*legal obligation/i,
+      retentionNow: /For a past application, managing your request or participation now means telling you that JARVIS is available and answering you/,
       backupCaveat: /provider logs and backups may remain/i,
       explicitDeletion: /explicitly deleting[^.]*local emails[^.]*without deleting Gmail originals/i,
       deleteAll: /Delete all JARVIS data on this Mac revokes JARVIS’s Google access, deletes its local database[^.]*Keychain entries, and then restarts JARVIS as a fresh install; Ollama and its models are not touched/,
@@ -54,12 +58,16 @@ describe("privacy policy: actual processors and consent", () => {
       localAnalysis: /使用支援的本機 Ollama 分析/,
       noAutomaticFallback: /電郵分析失敗時不會自動轉用另一供應商/,
       noZeroRetention: /不保證供應商完全不保留資料/,
-      conditionalEmail: /如啟用申請電郵通知.*Resend/,
+      conditionalEmail: /表格開放期間，如已啟用申請電郵通知，Resend 曾處理/,
+      decemberEmail: /我們於 2026 年 12 月通知申請人可下載 JARVIS 的電郵，亦經由 Resend 傳送/,
+      availabilityEmail: /如我們以電郵通知過往申請人 JARVIS 已可供使用，Resend 會處理/,
       noStoredIp: /申請紀錄不包括.*IP 地址.*user-agent/,
+      formClosed: /申請表格已於 2026 年 12 月 24 日關閉，網站不再接受申請/,
       consentRecord: /確認已閱讀私隱政策和接受條款的時間與版本/,
-      noMarketing: /申請不會自動訂閱一般推廣/,
-      noCharge: /Beta 申請不是訂閱購買.*不授權扣款/,
+      noMarketing: /過往申請不會自動訂閱一般推廣/,
+      noCharge: /下載 JARVIS 或建立帳戶不是訂閱購買，亦不授權扣款/,
       limitedRetention: /只在處理申請.*履行法律責任所需的期間/,
+      retentionNow: /就過往申請而言，處理申請或參與安排現指通知你 JARVIS 已可供使用及回覆你/,
       backupCaveat: /供應商紀錄及備份.*可能.*繼續存在/,
       explicitDeletion: /明確刪除帳戶.*本機郵件.*不會刪除 Gmail 原信/,
       deleteAll: /刪除此 Mac 上的所有 JARVIS 資料」會撤銷 JARVIS 的 Google 存取權限，刪除其本機資料庫.*鑰匙圈項目，然後以全新安裝狀態重新啟動 JARVIS；Ollama 及其中的模型不受影響/,
@@ -84,20 +92,24 @@ describe("privacy policy: actual processors and consent", () => {
     expect(text).toMatch(entry.noZeroRetention);
   });
 
-  it.each(locales)("names website processors without treating optional email as guaranteed ($locale)", (entry) => {
+  it.each(locales)("names website processors and keeps the closed form's emails in the past ($locale)", (entry) => {
     const text = sectionBody(entry.copy.privacy, "website-services");
     for (const provider of ["Vercel", "Amazon DynamoDB", "AWS", "Resend"]) {
       expect(text).toContain(provider);
     }
     expect(text).toMatch(/Singapore|新加坡/);
     expect(text).toMatch(entry.conditionalEmail);
+    expect(text).toMatch(entry.decemberEmail);
     expect(text).toMatch(entry.noStoredIp);
+    // Resend stays named: past applicants may still be told that JARVIS is available.
+    expect(text).toMatch(entry.availabilityEmail);
   });
 
-  it.each(locales)("records current consent versions without authorising marketing or payment ($locale)", (entry) => {
+  it.each(locales)("shows the current versions and keeps past applications free of marketing or payment consent ($locale)", (entry) => {
     expect(entry.copy.privacy.lastUpdated).toContain(PRIVACY_VERSION);
     expect(entry.copy.terms.lastUpdated).toContain(TERMS_VERSION);
     const application = sectionBody(entry.copy.privacy, "website-data");
+    expect(application).toMatch(entry.formClosed);
     expect(application).toMatch(entry.consentRecord);
     expect(application).toMatch(entry.noMarketing);
     expect(sectionBody(entry.copy.terms, "third-parties-fees")).toMatch(entry.noCharge);
@@ -105,7 +117,9 @@ describe("privacy policy: actual processors and consent", () => {
 
   it.each(locales)("explains purpose-based retention and separate local deletion ($locale)", (entry) => {
     const text = sectionBody(entry.copy.privacy, "retention");
+    // The commitment for stored applications is unchanged; only what it means now is spelled out.
     expect(text).toMatch(entry.limitedRetention);
+    expect(text).toMatch(entry.retentionNow);
     expect(text).toMatch(entry.backupCaveat);
     expect(text).toMatch(entry.explicitDeletion);
     expect(text).toMatch(entry.deleteAll);
@@ -133,6 +147,35 @@ describe("privacy policy: actual processors and consent", () => {
   it("does not claim customer-managed-key encryption at rest, which is not implemented", () => {
     expect(privacyText(en)).not.toMatch(/customer-managed key/i);
     expect(privacyText(zhHk)).not.toContain("客戶管理金鑰");
+  });
+});
+
+describe("legal pages after the website's application form closed", () => {
+  // The form and /api/waitlist were removed on 24 December 2026. Applications
+  // received before then stay stored under the existing retention commitment,
+  // so the legal pages may describe them only as past records. With no form
+  // left to accept the terms in, they are accepted by downloading JARVIS,
+  // creating an account or using the service.
+  function legalText(c: Record<"privacy" | "terms" | "security", LegalPageCopy>): string {
+    return [c.privacy, c.terms, c.security]
+      .flatMap((page) => [page.summary, ...page.sections.map((s) => `${s.title} ${s.body}`)])
+      .join("\n");
+  }
+
+  it.each([
+    {
+      locale: "en", copy: en,
+      formStillOpen: /When you apply|Applying (?:does|for)|Submitting an application|The form uses|notifications are enabled|applying to the beta|beta applications?|invitations?/i,
+      acceptance: /By downloading JARVIS, creating an account or using the service after being presented with these terms, you agree to them\./,
+    },
+    {
+      locale: "zh-HK", copy: zhHk,
+      formStillOpen: /提交申請時，我們收集|表格暫時使用|如啟用申請電郵通知|申請 Beta|Beta 申請|邀請|獲邀/,
+      acceptance: /你在獲呈示本條款後下載 JARVIS、建立帳戶或使用服務，即表示同意本條款。/,
+    },
+  ])("describes applications only as past records and takes acceptance at download ($locale)", ({ copy, formStillOpen, acceptance }) => {
+    expect(legalText(copy)).not.toMatch(formStillOpen);
+    expect(sectionBody(copy.terms, "agreement")).toMatch(acceptance);
   });
 });
 
@@ -244,12 +287,15 @@ describe("marketing body copy carries no unsupported claims", () => {
   });
 
   it.each([
-    { home: en.home, question: /own AI API key/, facts: [/^No\./, /JARVIS AI, our own hosted AI service, with no API key/, /top-ups, the usage included with Pro, or test credit we approve/, /usage charges are separate from JARVIS/] },
-    { home: zhHk.home, question: /API 金鑰/, facts: [/^不需要。/, /自家的代管 AI 服務 JARVIS AI，無須 API 金鑰/, /增值、Pro 每月包含的用量，或經申請並由我們批核的測試額度/, /用量費用與 JARVIS 分開計算/] },
+    { home: en.home, question: /own AI API key/, facts: [/^No\./, /JARVIS AI, our own hosted AI service, with no API key/, /A new account currently starts with free JARVIS AI credit/, /usage charges are separate from JARVIS/] },
+    { home: zhHk.home, question: /API 金鑰/, facts: [/^不需要。/, /自家的代管 AI 服務 JARVIS AI，無須 API 金鑰/, /新帳戶目前可獲免費 JARVIS AI 起始額度/, /用量費用與 JARVIS 分開計算/] },
   ])("the API-key FAQ offers JARVIS AI and keeps own-key charges separate ($question)", ({ home, question, facts }) => {
     const item = home.faq.items.find((item) => question.test(item.question));
     expect(item).toBeDefined();
     for (const fact of facts) expect(item?.answer).toMatch(fact);
+    // "Currently" is deliberate: the starting credit can change, so the answer
+    // states neither its amount nor the daily limit on new accounts.
+    expect(item?.answer).not.toMatch(/\$\s?\d|per day|daily|每日|每天/);
   });
 
   // Desktop 1.0.0: the default Notion connection (official sign-in, Notion MCP)

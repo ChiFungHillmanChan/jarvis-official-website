@@ -23,7 +23,7 @@ Both must be copied into `public/` (or `/static/`) at build time and optimized:
 
 **JARVIS AI** is a Hong Kong-based AI startup building native desktop AI agents. The flagship product, **JARVIS**, is a macOS AI assistant (Rust + React via Tauri v2) that unifies Gmail, Google Calendar, Notion, GitHub, and Obsidian into a single voice-controlled command center. It ships **32 AI tool functions**, wake-word detection, smart scheduling, auto-archiving email, and a real-time 3D data sphere — all running as a ~10 MB native binary with a local SQLite store.
 
-- **Status:** v0.1.0 MVP complete, private beta
+- **Status:** available now for Apple Silicon Macs (macOS 12 or later); anyone can download it
 - **Founder:** Hillman Chan — Founder & AI Engineer (22, Hong Kong). Currently AI Engineer at Evoke AI Lab. 2 years AWS production experience.
 - **Cloud roadmap:** Migrating voice + backend sync to AWS — Bedrock (inference), Transcribe (STT), Polly (TTS), Lambda + API Gateway (serverless), DynamoDB (cloud sync), Cognito (auth), S3 (storage, already in use), CloudWatch (observability).
 - **Current AWS spend:** ~$5 / month. **6-month projection:** ~$500 / month.
@@ -36,7 +36,7 @@ Both must be copied into `public/` (or `/static/`) at build time and optimized:
 AWS Startups Hong Kong rejected the previous submission (`hillmanchan.com`) because it read as a personal portfolio. The new site must unambiguously identify:
 
 1. A named legal entity — **"JARVIS AI"** — in the header, footer, and `<title>`
-2. A product — **"JARVIS for macOS"** — with version, pricing tier (Beta / Waitlist), download/join CTA
+2. A product — **"JARVIS for macOS"** — with version, pricing, download CTA
 3. Company pages — About, Team, Contact, Legal (Privacy, Terms), Press Kit
 4. Business contact — `hillman@hillmanchan.com` (or a future `@jarvis-ai.com`) + Hong Kong mailing address once BR is issued
 5. Company schema markup — `Organization` and `SoftwareApplication` JSON-LD (see §8)
@@ -54,9 +54,9 @@ No first-person pronouns ("I built…") anywhere in marketing copy. Voice is cor
 | Styling | **Tailwind CSS v4** + CSS variables | Rapid holographic theming; design tokens mirror the product |
 | 3D / Animation | **React Three Fiber** (`@react-three/fiber` + `drei` + `postprocessing`) | WebGL scene for the hero sphere, Bloom + ChromaticAberration + FXAA |
 | Motion | **Framer Motion** + **GSAP ScrollTrigger** | Scroll-linked section reveals, parallax, timeline pinning |
-| Extras | `lenis` smooth scroll, `canvas-confetti` for waitlist success, `lucide-react` for line icons | |
+| Extras | `lenis` smooth scroll, `lucide-react` for line icons | |
 | i18n | **next-intl** (route-based: `/en`, `/zh-HK`) | SSR-safe, works with App Router, proper `hreflang` |
-| Forms | Vercel serverless route → Resend (email) + optional Vercel KV for waitlist | |
+| Forms | None. The site has no form and no `/api` route; contact is by email | |
 | Analytics | Vercel Analytics + Plausible (privacy-friendly, cookie-less) | |
 | SEO | `next-sitemap`, `next-seo`, JSON-LD via `<Script type="application/ld+json">` | |
 | CMS (optional) | MDX in `/content/` — no headless CMS needed at this stage | |
@@ -129,7 +129,7 @@ Pull the product's holographic language forward into a marketing context. The si
 /how-it-works          → Architecture + tech stack + privacy model
 /roadmap               → Public roadmap including AWS migration plan
 /company               → About, mission, founder bio, HK presence
-/contact               → Business contact, waitlist form, press inquiries
+/contact               → Business contact, press inquiries
 /privacy               → Privacy policy (local-first data claim, API token handling)
 /terms                 → Terms of service
 /press                 → Logo kit, screenshots, founder photo, one-pager PDF
@@ -142,13 +142,13 @@ All routes served at `/en/…` and `/zh-HK/…` with `/` 302-redirecting via `Ac
 
 ## 7. Homepage Section-by-Section
 
-1. **HUD Nav** — `JARVIS AI` wordmark (left), nav links (Product, How it works, Roadmap, Company), language toggle `EN / 繁`, `Join Waitlist` primary CTA (right).
+1. **HUD Nav** — `JARVIS AI` wordmark (left), nav links (Product, How it works, Roadmap, Company), language toggle `EN / 繁`, `Download for Mac` primary CTA (right).
 2. **Hero** — Headline, sub, dual CTA, WebGL sphere, demo video layered behind.
    - **EN headline:** "Your desktop, operated at the speed of thought."
    - **EN sub:** "JARVIS unifies your email, calendar, notes, and code into one voice-controlled AI agent. Native macOS. Local-first. 32 AI tools."
    - **zh-HK headline:** 「用思考嘅速度操控你部電腦。」
    - **zh-HK sub:** 「JARVIS 將電郵、日曆、筆記同程式碼整合為一個語音 AI 助手。原生 macOS，本地優先，32 個 AI 工具。」
-   - CTAs: `Join Beta Waitlist` (primary), `Watch 90-second demo` (ghost, scrolls to demo).
+   - CTAs: `Download for Mac` (primary), `Watch 90-second demo` (ghost, scrolls to demo).
 3. **Trust strip** — "Shortlisted for AWS Idea Launcher 2026 · Built on Claude + OpenAI · Running on AWS"
 4. **Pillars (3-up)** — Voice-first, Local-first, Agentic.
 5. **Integrations marquee** — Gmail, Google Calendar, Notion, GitHub, Obsidian, Claude, OpenAI, AWS.
@@ -158,7 +158,7 @@ All routes served at `/en/…` and `/zh-HK/…` with `/` 302-redirecting via `Ac
 9. **By the numbers** — Animated counters.
 10. **AWS Roadmap teaser** — Bedrock / Transcribe / Polly / Lambda / DynamoDB / Cognito lockup, link to `/roadmap`.
 11. **Founder note** — Short bio card, HK flag micro-icon (line-art, not emoji), link to `/company`.
-12. **Final CTA + Waitlist form** — email capture → Resend → Vercel KV.
+12. **Final CTA** — `Download for Mac`, linking to `/download`. No form, no email capture.
 13. **Footer** — Company name, HK address placeholder (update after BR issuance), contact email, social links (GitHub, LinkedIn), legal links, `© 2026 JARVIS AI`.
 
 ---
@@ -191,7 +191,7 @@ Emit on every page:
 
 - `Organization` — `name: "JARVIS AI"`, `url`, `logo`, `sameAs: [github, linkedin]`, `address` (Hong Kong), `contactPoint`
 - `WebSite` — with `potentialAction: SearchAction` if search is added later
-- `SoftwareApplication` (on home + product) — `name: "JARVIS"`, `operatingSystem: "macOS"`, `applicationCategory: "ProductivityApplication"`, `offers: { price: "0", priceCurrency: "USD" }` during beta
+- `SoftwareApplication` (on home + product) — `name: "JARVIS"`, `operatingSystem: "macOS"`, `applicationCategory: "ProductivityApplication"`, `offers: { price: "0", priceCurrency: "USD" }`
 - `BreadcrumbList` on every non-home page
 - `VideoObject` on the demo section — `name`, `description`, `thumbnailUrl`, `uploadDate`, `contentUrl`
 
@@ -231,7 +231,7 @@ zh-HK: `香港 AI 助手`, `桌面 AI 助理`, `本地 AI 代理`, `語音 AI �
 
 - **H1:** Your desktop, operated at the speed of thought.
 - **Sub:** JARVIS is a native macOS AI assistant that unifies Gmail, Google Calendar, Notion, GitHub, and Obsidian into one voice-controlled command center. 32 AI tools. Local-first. Built for engineers and operators who run their day from the keyboard.
-- **Primary CTA:** Join the beta waitlist
+- **Primary CTA:** Download for Mac
 - **Secondary CTA:** Watch the 90-second demo
 
 ### 10.2 Pillars
@@ -283,30 +283,25 @@ JARVIS AI is a Hong Kong-based startup founded in 2026 by Hillman Chan, an AI en
 
 **Business contact:** hillman@hillmanchan.com
 **Location:** Hong Kong SAR (registered entity pending)
-**Access:** private beta — request via the website waitlist
+**Access:** open to everyone — download from the website (`/download`)
 
 ---
 
 ## 11. Forms, Backends, and Ops
 
-### 11.1 Waitlist
+### 11.1 Waitlist (removed)
 
-- `POST /api/waitlist` — Next.js route handler on Vercel
-- Validates email with `zod`, rate-limits via `@upstash/ratelimit` (Vercel KV)
-- Writes `{ email, locale, referrer, ts }` to Vercel KV list + sends confirmation email via **Resend**
-- Honeypot field + Turnstile (Cloudflare) for bot protection
+- The waiting-list form, `POST /api/waitlist` and the code behind it (validation, rate limiting, DynamoDB storage, Resend emails) were removed on 2026-12-24, when JARVIS opened to everyone. The site now has no form and no `/api` route.
+- `/en/beta` and `/zh-HK/beta` redirect permanently to the download page (`next.config.ts`).
+- Applications received before then remain in the DynamoDB table that `infra/waitlist.yaml` defines. The website no longer writes to it.
 
 ### 11.2 Contact
 
-- Same pattern, routes to `hillman@hillmanchan.com` via Resend
+- By email only. The contact page shows the contact email address and has no form.
 
 ### 11.3 Env vars (Vercel Project Settings)
 
 ```
-RESEND_API_KEY
-TURNSTILE_SECRET
-KV_REST_API_URL
-KV_REST_API_TOKEN
 NEXT_PUBLIC_SITE_URL=https://jarvis-ai.com  # or final domain
 NEXT_PUBLIC_PLAUSIBLE_DOMAIN
 ```
@@ -349,7 +344,7 @@ NEXT_PUBLIC_PLAUSIBLE_DOMAIN
 8. Roadmap + Company + Contact + Legal routes
 9. i18n messages for `/en` and `/zh-HK`, verify hreflang
 10. SEO: sitemap, robots, JSON-LD, OG image generator
-11. Forms + Resend + KV rate limit + Turnstile
+11. ~~Forms + Resend + KV rate limit + Turnstile~~ (waitlist removed 2026-12-24; nothing to build)
 12. Analytics, Lighthouse CI, Speed Insights, deploy to Vercel
 13. Connect custom domain, submit to Google Search Console, validate zh-HK + en in Search Console
 
@@ -364,7 +359,7 @@ NEXT_PUBLIC_PLAUSIBLE_DOMAIN
 - [ ] Valid JSON-LD for `Organization` + `SoftwareApplication` + `VideoObject` (verified via Google Rich Results Test)
 - [ ] Hero video autoplays muted on desktop and mobile, pauses off-screen, respects `prefers-reduced-motion`
 - [ ] Full demo video playable with captions and keyboard controls
-- [ ] Waitlist form submits and confirmation email arrives from `@jarvis-ai.com` (or transitional domain)
+- [ ] No waitlist form; `/en/beta` and `/zh-HK/beta` redirect permanently to the download page
 - [ ] No emojis anywhere in UI, meta, or copy
 - [ ] Legal pages live (Privacy, Terms), contact and company details visible in footer
 - [ ] Resubmitted AWS Activate application with the new URL receives acceptance or further defined requirements
@@ -378,14 +373,14 @@ NEXT_PUBLIC_PLAUSIBLE_DOMAIN
 3. Logo / wordmark — use existing icon in `src-tauri/icons/icon.png` or commission new vector lockup
 4. Press kit content — one-pager PDF, founder photo, 3 product screenshots (beyond the demo frame)
 5. Hong Kong registered address — confirm placeholder vs. HKSTP / incubator address once BR is issued
-6. Pricing — beta free / waitlist only, or announce an early-bird tier on launch?
+6. Pricing — settled: JARVIS is free to download and Pro is a monthly plan (see `/pricing`)
 7. Blog — launch with at least one post explaining the AWS migration plan to strengthen the Activate narrative?
 
 ---
 
 ## 16. Quick Links (for the build team)
 
-- Product repo: private (private beta) — feature source of truth lives in the internal product README and is not linked from the website
+- Product repo: private — feature source of truth lives in the internal product README and is not linked from the website
 - Design language reference: internal — synced manually from the product repo
 - AWS Activate program: https://pages.awscloud.com/HK-Startup-Activate.html
 - Vercel docs (App Router i18n): https://vercel.com/docs

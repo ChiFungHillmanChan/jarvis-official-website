@@ -23,24 +23,24 @@ const workspacePolicy = "https://developers.google.com/workspace/workspace-api-u
 export const enLegal: LegalCopy = {
   privacy: {
     heading: "Privacy Policy",
-    lastUpdated: "Last updated: 5 December 2026 · Version 2026-12-05",
-    summary: "How we handle website applications, information on your Mac and content sent to connected services.",
+    lastUpdated: "Last updated: 24 December 2026 · Version 2026-12-24",
+    summary: "How we handle past website applications, information on your Mac and content sent to connected services.",
     sections: [
       {
         id: "responsibility",
         title: "1. Who is responsible",
-        body: `This policy covers the JARVIS website, beta applications and JARVIS, our AI personal assistant currently available for macOS. They are operated by ${company.legalName}, a Hong Kong company with limited liability (Company No. ${company.companyNumber}; Business Registration No. ${company.businessRegistrationNumber}). Our registered office is ${company.registeredAddress}.\n\nWe are the data user for personal data we collect to operate the website and beta programme. Contact our privacy contact at ${company.contactEmail} or write to the registered office, marked “Privacy”. This policy also explains data processed by the desktop application and your chosen providers; local storage and cloud processing are separate.`,
+        body: `This policy covers the JARVIS website, past website applications and JARVIS, our AI personal assistant currently available for macOS. They are operated by ${company.legalName}, a Hong Kong company with limited liability (Company No. ${company.companyNumber}; Business Registration No. ${company.businessRegistrationNumber}). Our registered office is ${company.registeredAddress}.\n\nWe are the data user for personal data we collect to operate the website and JARVIS, and for past applications. Contact our privacy contact at ${company.contactEmail} or write to the registered office, marked “Privacy”. This policy also explains data processed by the desktop application and your chosen providers; local storage and cloud processing are separate.`,
         links: [contactLink],
       },
       {
         id: "website-data",
-        title: "2. Beta applications and contact requests",
-        body: "When you apply, we collect your email address, any optional role and workflow information you provide, how you heard about JARVIS if you choose to tell us, language preference, submission time, application status, and the time and versions of your privacy acknowledgement and terms acceptance. We use these records to review applications, manage invitations, prevent duplicate applications and contact you about participation. An email address and the required acknowledgements are necessary to process an online application; optional answers are not required.\n\nIf you email us, we receive your address, message and any attachments you choose to send. We use them to respond, provide support and investigate reported problems. Please do not include passwords, API keys or other people’s private messages unless they are necessary and you are authorised to share them.\n\nApplying does not subscribe you to general marketing. Application, invitation and necessary beta service messages are limited to the programme you requested. You can withdraw your application or ask us to stop these messages by contacting us. Any future unrelated marketing requires a separate choice.",
+        title: "2. Past applications and contact requests",
+        body: "The website’s application form closed on 24 December 2026, and the website no longer accepts applications. Each application we received before the form closed records the applicant’s email address, any optional role and workflow information they provided, how they heard about JARVIS if they chose to tell us, language preference, submission time, application status, and the time and versions of their privacy acknowledgement and terms acceptance. We now use these records to tell applicants that JARVIS is available and to answer them, and keep them only as section 10 describes. An email address and the required acknowledgements were necessary to apply; optional answers were not required.\n\nIf you email us, we receive your address, message and any attachments you choose to send. We use them to respond, provide support and investigate reported problems. Please do not include passwords, API keys or other people’s private messages unless they are necessary and you are authorised to share them.\n\nA past application does not subscribe you to general marketing. Messages about an application are limited to telling you that JARVIS is available and answering you. You can withdraw your application or ask us to stop these messages by contacting us. Any future unrelated marketing requires a separate choice.",
       },
       {
         id: "website-services",
         title: "3. Website hosting, storage and analytics",
-        body: "Vercel hosts the website and processes network information, such as your IP address and request details, to deliver and protect it. The form uses your IP address and email address temporarily to limit abuse; the beta application record does not include your IP address or browser user-agent. Beta application records, including the application source and record-format version, are stored in Amazon DynamoDB in the AWS Asia Pacific (Singapore) region, with database backups.\n\nWhere application email notifications are enabled, Resend processes email addresses and message content to deliver confirmations and internal application notifications; those notifications also reach our company mailbox. A successful application is saved in the database even if no confirmation email is sent.\n\nThe website includes Vercel Web Analytics to understand page traffic. It processes information such as page URL, referrer, approximate location, browser, operating system and device type. Vercel describes this as aggregate analytics without advertising cookies or persistent visitor tracking across websites. We do not send application answers or email addresses as custom analytics events. The website does not set a language-preference cookie or use advertising cookies.",
+        body: "Vercel hosts the website and processes network information, such as your IP address and request details, to deliver and protect it. While it was open, the application form used applicants’ IP addresses and email addresses temporarily to limit abuse; past application records do not include an IP address or browser user-agent. These records, including the application source and record-format version, are stored in Amazon DynamoDB in the AWS Asia Pacific (Singapore) region, with database backups.\n\nWhere application email notifications were enabled while the form was open, Resend processed email addresses and message content to deliver confirmations and internal application notifications; those notifications also reached our company mailbox. A successful application was saved in the database even if no confirmation email was sent. Resend also delivered the emails we sent to applicants in December 2026 to tell them that they could download JARVIS. If we email past applicants to tell them that JARVIS is available, Resend processes their email addresses and the message content to deliver that email.\n\nThe website includes Vercel Web Analytics to understand page traffic. It processes information such as page URL, referrer, approximate location, browser, operating system and device type. Vercel describes this as aggregate analytics without advertising cookies or persistent visitor tracking across websites. We do not send application answers or email addresses as custom analytics events. The website does not set a language-preference cookie or use advertising cookies.",
         links: [
           { label: "Vercel analytics privacy information", href: "https://vercel.com/docs/analytics/privacy-policy" },
           { label: "Resend privacy policy", href: "https://resend.com/legal/privacy-policy" },
@@ -92,18 +92,18 @@ export const enLegal: LegalCopy = {
       {
         id: "sharing",
         title: "9. Recipients and international processing",
-        body: "Website and support data can be handled by our hosting, database, email-delivery and company-email providers and authorised personnel managing applications or support. Connected services such as Google, Notion and GitHub receive the requests made through their integrations, including background refreshes while JARVIS is open. Your chosen AI provider and voice providers receive the content described above. If you use JARVIS AI, AWS processes its requests in Singapore and Japan, and Stripe processes its payments. These providers may process data outside Hong Kong, including in the United States, mainland China or other locations supported by their services; choosing a local database does not limit cloud processing to Hong Kong.\n\nWe do not sell personal data. We may disclose information where legally required, to address fraud or security incidents, or to protect legal rights, subject to applicable law and any stricter Google-data restrictions. If ownership of the service changes, applicable privacy obligations continue; any transfer of Google user data that requires prior consent will be subject to that consent.",
+        body: "Website and support data can be handled by our hosting, database, email-delivery and company-email providers and authorised personnel managing past applications or support. Connected services such as Google, Notion and GitHub receive the requests made through their integrations, including background refreshes while JARVIS is open. Your chosen AI provider and voice providers receive the content described above. If you use JARVIS AI, AWS processes its requests in Singapore and Japan, and Stripe processes its payments. These providers may process data outside Hong Kong, including in the United States, mainland China or other locations supported by their services; choosing a local database does not limit cloud processing to Hong Kong.\n\nWe do not sell personal data. We may disclose information where legally required, to address fraud or security incidents, or to protect legal rights, subject to applicable law and any stricter Google-data restrictions. If ownership of the service changes, applicable privacy obligations continue; any transfer of Google user data that requires prior consent will be subject to that consent.",
       },
       {
         id: "retention",
         title: "10. Retention and deletion",
-        body: "We retain website applications and related correspondence only while needed to manage your request or participation, resolve an outstanding issue, or meet a legal obligation. When those purposes end, we delete or de-identify records. A limited record of a withdrawal or consent may be kept where needed to honour your choice or establish how the request was handled. There is no blanket promise that all records disappear immediately: copies in email systems, provider logs and backups may remain under the relevant retention arrangements. You may contact us to request deletion and information about any justified retention. JARVIS AI usage and payment records are kept as section 7 describes.\n\nDesktop records remain on your Mac until you delete them; uninstalling the app alone may leave its data and Keychain entries. From version 0.5.6, Settings > Storage > Delete all JARVIS data on this Mac revokes JARVIS’s Google access, deletes its local database, the models JARVIS downloaded, backups and Keychain entries, and then restarts JARVIS as a fresh install; Ollama and its models are not touched. Use it before uninstalling. In the email workspace, disconnecting an account removes its local connection credential but keeps downloaded emails. Explicitly deleting that account removes its local emails and memories sourced from them, without deleting Gmail originals. Deleting a group removes its memberships and memories, not the underlying local emails. You can also edit or delete individual memories.\n\nRevoking access in your Google Account stops future authorised access but does not itself erase existing local copies. It can affect other JARVIS connections using the same Google authorisation. For help removing remaining local data or credentials, contact us. We cannot remotely erase your Mac or automatically delete records held under your own provider accounts.",
+        body: "We retain past website applications and related correspondence only while needed to manage your request or participation, resolve an outstanding issue, or meet a legal obligation. For a past application, managing your request or participation now means telling you that JARVIS is available and answering you. When those purposes end, we delete or de-identify records. A limited record of a withdrawal or consent may be kept where needed to honour your choice or establish how the request was handled. There is no blanket promise that all records disappear immediately: copies in email systems, provider logs and backups may remain under the relevant retention arrangements. You may contact us to request deletion and information about any justified retention. JARVIS AI usage and payment records are kept as section 7 describes.\n\nDesktop records remain on your Mac until you delete them; uninstalling the app alone may leave its data and Keychain entries. From version 0.5.6, Settings > Storage > Delete all JARVIS data on this Mac revokes JARVIS’s Google access, deletes its local database, the models JARVIS downloaded, backups and Keychain entries, and then restarts JARVIS as a fresh install; Ollama and its models are not touched. Use it before uninstalling. In the email workspace, disconnecting an account removes its local connection credential but keeps downloaded emails. Explicitly deleting that account removes its local emails and memories sourced from them, without deleting Gmail originals. Deleting a group removes its memberships and memories, not the underlying local emails. You can also edit or delete individual memories.\n\nRevoking access in your Google Account stops future authorised access but does not itself erase existing local copies. It can affect other JARVIS connections using the same Google authorisation. For help removing remaining local data or credentials, contact us. We cannot remotely erase your Mac or automatically delete records held under your own provider accounts.",
         links: [{ label: "Manage Google third-party connections", href: "https://support.google.com/accounts/answer/13533235" }],
       },
       {
         id: "rights",
         title: "11. Your choices, requests and complaints",
-        body: `You may request access to and correction of personal data we hold about you, ask for deletion, or withdraw your beta application and related communications. Send requests to ${company.contactEmail} or our registered office, marked “Privacy”. Please identify the email address used and the request; we may ask for proportionate information to verify your identity. Do not send an identity-document copy unless specifically required.\n\nWe handle access and correction requests within the applicable statutory period. Under Hong Kong’s Personal Data (Privacy) Ordinance this is generally 40 days, subject to the law’s exceptions and procedures. Where we cannot fulfil a request, we will explain the reason as required. Deletion is subject to any lawful need to retain particular records. You may also contact Hong Kong’s Office of the Privacy Commissioner for Personal Data about a privacy complaint. Mandatory rights under other applicable laws are unaffected.`,
+        body: `You may request access to and correction of personal data we hold about you, ask for deletion, or withdraw a past application and related communications. Send requests to ${company.contactEmail} or our registered office, marked “Privacy”. Please identify the email address used and the request; we may ask for proportionate information to verify your identity. Do not send an identity-document copy unless specifically required.\n\nWe handle access and correction requests within the applicable statutory period. Under Hong Kong’s Personal Data (Privacy) Ordinance this is generally 40 days, subject to the law’s exceptions and procedures. Where we cannot fulfil a request, we will explain the reason as required. Deletion is subject to any lawful need to retain particular records. You may also contact Hong Kong’s Office of the Privacy Commissioner for Personal Data about a privacy complaint. Mandatory rights under other applicable laws are unaffected.`,
         links: [contactLink, { label: "Office of the Privacy Commissioner for Personal Data", href: "https://www.pcpd.org.hk/" }],
       },
       {
@@ -115,18 +115,18 @@ export const enLegal: LegalCopy = {
   },
   terms: {
     heading: "Terms and Conditions",
-    lastUpdated: "Last updated: 4 December 2026 · Version 2026-12-04",
-    summary: "The terms for using the website, applying to the beta and using JARVIS as your AI personal assistant.",
+    lastUpdated: "Last updated: 24 December 2026 · Version 2026-12-24",
+    summary: "The terms for using the website and using JARVIS as your AI personal assistant.",
     sections: [
       {
         id: "agreement",
         title: "1. These terms and the provider",
-        body: `These terms govern the JARVIS website, beta programme and JARVIS application provided by ${company.legalName}, a company incorporated in Hong Kong with limited liability (Company No. ${company.companyNumber}; Business Registration No. ${company.businessRegistrationNumber}), at ${company.registeredAddress}. “We”, “us” and “JARVIS AI” mean that company.\n\nBy accepting these terms when applying for access or using the service after being presented with them, you agree to them. You must have legal capacity to agree and authority to connect the accounts or handle the data you use. If acting for an organisation, you must be authorised to do so. Our Privacy Policy explains data handling; accepting these terms is not permission for unrelated marketing or every possible transfer of your data.`,
+        body: `These terms govern the JARVIS website and JARVIS application provided by ${company.legalName}, a company incorporated in Hong Kong with limited liability (Company No. ${company.companyNumber}; Business Registration No. ${company.businessRegistrationNumber}), at ${company.registeredAddress}. “We”, “us” and “JARVIS AI” mean that company.\n\nBy downloading JARVIS, creating an account or using the service after being presented with these terms, you agree to them. You must have legal capacity to agree and authority to connect the accounts or handle the data you use. If acting for an organisation, you must be authorised to do so. Our Privacy Policy explains data handling; accepting these terms is not permission for unrelated marketing or every possible transfer of your data.`,
       },
       {
         id: "beta",
-        title: "2. Beta access and availability",
-        body: "JARVIS is an AI personal assistant currently available for macOS. Submitting an application does not guarantee an invitation, a release date or access to a particular feature. We review requests and make access available according to the programme’s capacity and requirements.\n\nBeta features may be incomplete, change or be withdrawn. Errors, interruptions, lost settings or incompatible updates can occur. Keep independent copies of important work and review release requirements. Roadmap statements describe intentions, not contractual commitments to deliver a feature or support another platform.",
+        title: "2. Availability and beta features",
+        body: "JARVIS is an AI personal assistant currently available for macOS.\n\nBeta features may be incomplete, change or be withdrawn. Errors, interruptions, lost settings or incompatible updates can occur. Keep independent copies of important work and review release requirements. Roadmap statements describe intentions, not contractual commitments to deliver a feature or support another platform.",
       },
       {
         id: "licence",
@@ -146,7 +146,7 @@ export const enLegal: LegalCopy = {
       {
         id: "third-parties-fees",
         title: "6. Third-party services and charges",
-        body: "Connected accounts, AI providers, voice services and downloads from other services are also governed by their own terms. You choose whether to connect them and are responsible for charges on API or cloud accounts you supply. Selecting local storage does not mean all requests are offline or free.\n\nApplying for beta access does not purchase a subscription or authorise a charge. Any future paid offer must state its price, billing period, included features, renewal, cancellation and refund terms before you purchase. A test checkout, proposed price or roadmap label does not by itself create a paid entitlement. Separate terms expressly accepted for a paid order apply to that order.",
+        body: "Connected accounts, AI providers, voice services and downloads from other services are also governed by their own terms. You choose whether to connect them and are responsible for charges on API or cloud accounts you supply. Selecting local storage does not mean all requests are offline or free.\n\nDownloading JARVIS or creating an account does not purchase a subscription or authorise a charge. Any future paid offer must state its price, billing period, included features, renewal, cancellation and refund terms before you purchase. A test checkout, proposed price or roadmap label does not by itself create a paid entitlement. Separate terms expressly accepted for a paid order apply to that order.",
       },
       {
         id: "subscription",
@@ -166,7 +166,7 @@ export const enLegal: LegalCopy = {
       {
         id: "ending-access",
         title: "10. Ending or suspending access",
-        body: "You may stop using JARVIS or withdraw a beta application at any time. Remove connected-service access and local data separately if you want them deleted; stopping use or uninstalling alone may not remove them. The Privacy Policy explains these controls.\n\nWe may restrict access where reasonably necessary to address misuse, security, legal obligations or a discontinued beta programme. Where practicable, we will give notice and explain the reason. This does not limit rights under an existing paid order or mandatory law. Terms intended to continue, including intellectual-property provisions and rights arising before termination, survive the end of access.",
+        body: "You may stop using JARVIS or withdraw a past application at any time. Remove connected-service access and local data separately if you want them deleted; stopping use or uninstalling alone may not remove them. The Privacy Policy explains these controls.\n\nWe may restrict access where reasonably necessary to address misuse, security, legal obligations or a discontinued beta programme. Where practicable, we will give notice and explain the reason. This does not limit rights under an existing paid order or mandatory law. Terms intended to continue, including intellectual-property provisions and rights arising before termination, survive the end of access.",
       },
       {
         id: "responsibility-limits",
@@ -183,13 +183,13 @@ export const enLegal: LegalCopy = {
   },
   security: {
     heading: "Security and Data Controls",
-    lastUpdated: "Last updated: 4 December 2026",
+    lastUpdated: "Last updated: 24 December 2026",
     summary: "The controls available today, their limits and how to report a security concern.",
     sections: [
       {
         id: "local-data",
         title: "1. Local records and credentials",
-        body: "JARVIS stores desktop conversations and connected-service context in a local SQLite database. API keys and connection credentials use macOS Keychain. From version 0.5.1, the database is encrypted with AES-256 (SQLCipher), its key is kept in macOS Keychain, and its folder is limited to your macOS account. Use an individual macOS account, keep your device updated, and consider FileVault and secure backups. Removing the app may leave data or credentials behind.\n\nWebsite beta applications are separate server-side records. Applying for access does not upload your Mac’s mailbox or conversations to that application record.",
+        body: "JARVIS stores desktop conversations and connected-service context in a local SQLite database. API keys and connection credentials use macOS Keychain. From version 0.5.1, the database is encrypted with AES-256 (SQLCipher), its key is kept in macOS Keychain, and its folder is limited to your macOS account. Use an individual macOS account, keep your device updated, and consider FileVault and secure backups. Removing the app may leave data or credentials behind.\n\nPast website applications are separate server-side records. They do not contain your Mac’s mailbox or conversations.",
       },
       {
         id: "connections",
@@ -205,7 +205,7 @@ export const enLegal: LegalCopy = {
       {
         id: "deletion",
         title: "4. Disconnecting and deleting",
-        body: "Disconnecting a mailbox stops its local connection and keeps downloaded copies. Explicitly deleting the mailbox account removes that account’s local mail and source-linked memories without deleting Gmail originals. Groups and memories have their own deletion controls. Revoking Google access does not erase existing local copies. From version 0.5.6, Settings > Storage > Delete all JARVIS data on this Mac revokes JARVIS’s Google access, deletes its local database, the models JARVIS downloaded, backups and Keychain entries, and then restarts JARVIS as a fresh install; Ollama and its models are not touched. Use it before uninstalling.\n\nFor website application deletion, or help with local data the control above does not cover, contact us. We may need to verify your identity for server-side records; we cannot remotely erase your Mac.",
+        body: "Disconnecting a mailbox stops its local connection and keeps downloaded copies. Explicitly deleting the mailbox account removes that account’s local mail and source-linked memories without deleting Gmail originals. Groups and memories have their own deletion controls. Revoking Google access does not erase existing local copies. From version 0.5.6, Settings > Storage > Delete all JARVIS data on this Mac revokes JARVIS’s Google access, deletes its local database, the models JARVIS downloaded, backups and Keychain entries, and then restarts JARVIS as a fresh install; Ollama and its models are not touched. Use it before uninstalling.\n\nFor deletion of a past website application, or help with local data the control above does not cover, contact us. We may need to verify your identity for server-side records; we cannot remotely erase your Mac.",
         links: [contactLink],
       },
       {
@@ -226,24 +226,24 @@ export const enLegal: LegalCopy = {
 export const zhLegal: LegalCopy = {
   privacy: {
     heading: "私隱政策",
-    lastUpdated: "最後更新：2026 年 12 月 5 日 · 版本 2026-12-05",
-    summary: "說明我們如何處理網站申請、Mac 上的資料，以及傳送至已連接服務的內容。",
+    lastUpdated: "最後更新：2026 年 12 月 24 日 · 版本 2026-12-24",
+    summary: "說明我們如何處理過往的網站申請、Mac 上的資料，以及傳送至已連接服務的內容。",
     sections: [
       {
         id: "responsibility",
         title: "1. 負責處理資料的機構",
-        body: `本政策適用於 JARVIS 網站、Beta 申請，以及目前供 macOS 使用的 AI 個人助理 JARVIS。上述服務由香港有限公司 ${company.legalName} 營運（公司編號 ${company.companyNumber}；商業登記號碼 ${company.businessRegistrationNumber}），註冊辦事處為 ${company.registeredAddress}。\n\n我們是為營運網站及 Beta 計劃而收集的個人資料的資料使用者。私隱事宜請電郵至 ${company.contactEmail}，或寄往上述註冊辦事處並註明「私隱」。本政策亦說明桌面應用程式及你選用的供應商如何處理資料；本機儲存與雲端處理是不同的資料流程。`,
+        body: `本政策適用於 JARVIS 網站、過往的網站申請，以及目前供 macOS 使用的 AI 個人助理 JARVIS。上述服務由香港有限公司 ${company.legalName} 營運（公司編號 ${company.companyNumber}；商業登記號碼 ${company.businessRegistrationNumber}），註冊辦事處為 ${company.registeredAddress}。\n\n我們是為營運網站及 JARVIS 而收集的個人資料，以及過往申請資料的資料使用者。私隱事宜請電郵至 ${company.contactEmail}，或寄往上述註冊辦事處並註明「私隱」。本政策亦說明桌面應用程式及你選用的供應商如何處理資料；本機儲存與雲端處理是不同的資料流程。`,
         links: [contactLink],
       },
       {
         id: "website-data",
-        title: "2. Beta 申請及聯絡資料",
-        body: "提交申請時，我們收集你的電郵地址、自願填寫的職務及工作流程資料、自願提供的得知 JARVIS 途徑、語言偏好、提交時間、申請狀態，以及確認已閱讀私隱政策和接受條款的時間與版本。我們用這些紀錄審核申請、安排邀請、避免重複申請及聯絡你參與測試。電郵地址及表格要求的確認是處理網上申請所需的資料；其他選填答案並非必須。\n\n你電郵聯絡我們時，我們會收到你的地址、訊息及自願提供的附件，並用於回覆、支援及調查問題。除非確有需要且你有權分享，否則請勿提供密碼、API key 或他人的私人訊息。\n\n申請不會自動訂閱一般推廣。我們只會就你申請的計劃發送申請、邀請及必要的 Beta 服務訊息。你可聯絡我們撤回申請或停止這些訊息；日後如有與申請無關的推廣，會另行提供選擇。",
+        title: "2. 過往申請及聯絡資料",
+        body: "網站的申請表格已於 2026 年 12 月 24 日關閉，網站不再接受申請。表格關閉前收到的每項申請，均記錄申請人的電郵地址、自願填寫的職務及工作流程資料、自願提供的得知 JARVIS 途徑、語言偏好、提交時間、申請狀態，以及確認已閱讀私隱政策和接受條款的時間與版本。我們現時用這些紀錄通知申請人 JARVIS 已可供使用及回覆申請人，並只按第 10 節所述保留。電郵地址及表格要求的確認是當時提交申請所需的資料；其他選填答案並非必須。\n\n你電郵聯絡我們時，我們會收到你的地址、訊息及自願提供的附件，並用於回覆、支援及調查問題。除非確有需要且你有權分享，否則請勿提供密碼、API key 或他人的私人訊息。\n\n過往申請不會自動訂閱一般推廣。我們就申請發出的訊息，只限於通知你 JARVIS 已可供使用及回覆你。你可聯絡我們撤回申請或停止這些訊息；日後如有與申請無關的推廣，會另行提供選擇。",
       },
       {
         id: "website-services",
         title: "3. 網站託管、儲存及流量分析",
-        body: "網站由 Vercel 託管。Vercel 會處理 IP 地址及請求詳情等網絡資料，以提供及保護網站。表格暫時使用 IP 地址和電郵地址限制濫用；Beta 申請紀錄不包括你的 IP 地址或瀏覽器 user-agent。申請紀錄連同申請來源及資料格式版本，會儲存在 AWS 亞太區（新加坡）的 Amazon DynamoDB，並設有資料庫備份。\n\n如啟用申請電郵通知，Resend 會處理收件地址及訊息內容，以發送確認電郵和內部申請通知；通知亦會送達公司信箱。即使沒有發送確認電郵，成功提交的申請仍會儲存在資料庫。\n\n網站使用 Vercel Web Analytics 了解頁面流量，涉及頁面網址、來源頁面、概略位置、瀏覽器、作業系統及裝置類型等資料。Vercel 將此服務描述為不使用廣告 Cookie 或跨網站持續追蹤訪客的彙總分析。我們不會把申請答案或電郵地址作為自訂分析事件傳送。網站不會設定語言偏好 Cookie，亦不使用廣告 Cookie。",
+        body: "網站由 Vercel 託管。Vercel 會處理 IP 地址及請求詳情等網絡資料，以提供及保護網站。申請表格在開放期間曾暫時使用申請人的 IP 地址和電郵地址限制濫用；過往申請紀錄不包括 IP 地址或瀏覽器 user-agent。這些紀錄連同申請來源及資料格式版本，儲存在 AWS 亞太區（新加坡）的 Amazon DynamoDB，並設有資料庫備份。\n\n表格開放期間，如已啟用申請電郵通知，Resend 曾處理收件地址及訊息內容，以發送確認電郵和內部申請通知；通知亦曾送達公司信箱。即使沒有發送確認電郵，成功提交的申請仍已儲存在資料庫。我們於 2026 年 12 月通知申請人可下載 JARVIS 的電郵，亦經由 Resend 傳送。如我們以電郵通知過往申請人 JARVIS 已可供使用，Resend 會處理其電郵地址及訊息內容，以發送該電郵。\n\n網站使用 Vercel Web Analytics 了解頁面流量，涉及頁面網址、來源頁面、概略位置、瀏覽器、作業系統及裝置類型等資料。Vercel 將此服務描述為不使用廣告 Cookie 或跨網站持續追蹤訪客的彙總分析。我們不會把申請答案或電郵地址作為自訂分析事件傳送。網站不會設定語言偏好 Cookie，亦不使用廣告 Cookie。",
         links: [
           { label: "Vercel 流量分析私隱說明", href: "https://vercel.com/docs/analytics/privacy-policy" },
           { label: "Resend 私隱政策", href: "https://resend.com/legal/privacy-policy" },
@@ -295,18 +295,18 @@ export const zhLegal: LegalCopy = {
       {
         id: "sharing",
         title: "9. 資料接收者及跨境處理",
-        body: "網站及支援資料可由託管、資料庫、電郵傳送及公司信箱供應商，以及負責申請或支援的獲授權人員處理。Google、Notion 及 GitHub 等已連接服務會收到透過整合功能提出的請求，包括 JARVIS 開啟期間的背景更新。你選擇的 AI 供應商及語音供應商會收到上文所述內容。如你使用 JARVIS AI，AWS 會在新加坡及日本處理其請求，Stripe 則處理其付款。供應商可能在香港以外處理資料，包括美國、中國內地或其服務支援的其他地點；使用本機資料庫不代表雲端處理只在香港進行。\n\n我們不會出售個人資料。在法律要求、處理詐騙或安全事故，或保障合法權益時，我們可能按適用法律及 Google 資料的較嚴格限制披露必要資料。服務擁有權如有變更，適用的私隱責任仍然有效；如轉移 Google 使用者資料須事先取得同意，我們會遵守該要求。",
+        body: "網站及支援資料可由託管、資料庫、電郵傳送及公司信箱供應商，以及負責過往申請或支援的獲授權人員處理。Google、Notion 及 GitHub 等已連接服務會收到透過整合功能提出的請求，包括 JARVIS 開啟期間的背景更新。你選擇的 AI 供應商及語音供應商會收到上文所述內容。如你使用 JARVIS AI，AWS 會在新加坡及日本處理其請求，Stripe 則處理其付款。供應商可能在香港以外處理資料，包括美國、中國內地或其服務支援的其他地點；使用本機資料庫不代表雲端處理只在香港進行。\n\n我們不會出售個人資料。在法律要求、處理詐騙或安全事故，或保障合法權益時，我們可能按適用法律及 Google 資料的較嚴格限制披露必要資料。服務擁有權如有變更，適用的私隱責任仍然有效；如轉移 Google 使用者資料須事先取得同意，我們會遵守該要求。",
       },
       {
         id: "retention",
         title: "10. 資料保留及刪除",
-        body: "我們只在處理申請或參與安排、解決未完事項或履行法律責任所需的期間，保留網站申請及相關往來資料。上述目的完結後，我們會刪除或去識別化資料。如有需要尊重你的選擇或說明申請處理方式，可能保留有限的撤回或同意紀錄。我們不承諾所有副本會即時消失：電郵系統、供應商紀錄及備份中的副本，可能按相關保留安排繼續存在。你可聯絡我們要求刪除，並查詢任何有正當理由保留的紀錄。JARVIS AI 的用量及付款紀錄按第 7 節所述保留。\n\n桌面資料會保留在 Mac，直至你將其刪除；單純解除安裝應用程式可能留下資料及鑰匙圈項目。由 0.5.6 版起，「設定 > 儲存空間 > 刪除此 Mac 上的所有 JARVIS 資料」會撤銷 JARVIS 的 Google 存取權限，刪除其本機資料庫、JARVIS 下載的模型、備份及鑰匙圈項目，然後以全新安裝狀態重新啟動 JARVIS；Ollama 及其中的模型不受影響。解除安裝前可先使用此功能。在電郵工作區中，斷開帳戶會移除本機連接憑證，但保留已下載郵件。明確刪除帳戶會移除該帳戶的本機郵件及以其為來源的記憶，不會刪除 Gmail 原信。刪除群組會清除群組關係及記憶，不會刪除底層本機郵件。你亦可逐項編輯或刪除記憶。\n\n在 Google 帳戶撤銷授權可停止之後的授權存取，但不會自行清除現有本機副本，亦可能影響共用該 Google 授權的其他 JARVIS 連接。如需清除剩餘本機資料或憑證的協助，請聯絡我們。我們無法遙距清除你的 Mac，或自動刪除你個人供應商帳戶內的紀錄。",
+        body: "我們只在處理申請或參與安排、解決未完事項或履行法律責任所需的期間，保留過往的網站申請及相關往來資料。就過往申請而言，處理申請或參與安排現指通知你 JARVIS 已可供使用及回覆你。上述目的完結後，我們會刪除或去識別化資料。如有需要尊重你的選擇或說明申請處理方式，可能保留有限的撤回或同意紀錄。我們不承諾所有副本會即時消失：電郵系統、供應商紀錄及備份中的副本，可能按相關保留安排繼續存在。你可聯絡我們要求刪除，並查詢任何有正當理由保留的紀錄。JARVIS AI 的用量及付款紀錄按第 7 節所述保留。\n\n桌面資料會保留在 Mac，直至你將其刪除；單純解除安裝應用程式可能留下資料及鑰匙圈項目。由 0.5.6 版起，「設定 > 儲存空間 > 刪除此 Mac 上的所有 JARVIS 資料」會撤銷 JARVIS 的 Google 存取權限，刪除其本機資料庫、JARVIS 下載的模型、備份及鑰匙圈項目，然後以全新安裝狀態重新啟動 JARVIS；Ollama 及其中的模型不受影響。解除安裝前可先使用此功能。在電郵工作區中，斷開帳戶會移除本機連接憑證，但保留已下載郵件。明確刪除帳戶會移除該帳戶的本機郵件及以其為來源的記憶，不會刪除 Gmail 原信。刪除群組會清除群組關係及記憶，不會刪除底層本機郵件。你亦可逐項編輯或刪除記憶。\n\n在 Google 帳戶撤銷授權可停止之後的授權存取，但不會自行清除現有本機副本，亦可能影響共用該 Google 授權的其他 JARVIS 連接。如需清除剩餘本機資料或憑證的協助，請聯絡我們。我們無法遙距清除你的 Mac，或自動刪除你個人供應商帳戶內的紀錄。",
         links: [{ label: "管理 Google 第三方連接", href: "https://support.google.com/accounts/answer/13533235?hl=zh-Hant" }],
       },
       {
         id: "rights",
         title: "11. 你的選擇、要求及投訴",
-        body: `你可要求查閱及更正我們持有的個人資料、要求刪除，或撤回 Beta 申請及相關通訊。請電郵至 ${company.contactEmail}，或寄往註冊辦事處並註明「私隱」。請說明所用電郵地址及要求；我們可能索取適度資料以核實身份，除非另有具體需要，否則請勿提供身份證明文件副本。\n\n我們會按適用法定期限處理查閱及更正要求。根據香港《個人資料（私隱）條例》，一般期限為 40 日，並受法例的例外情況及程序規定約束。如未能履行要求，我們會按規定說明原因。刪除要求須考慮保留個別紀錄的合法需要。你亦可就私隱問題向香港個人資料私隱專員公署投訴。其他適用法律賦予且不可排除的權利不受影響。`,
+        body: `你可要求查閱及更正我們持有的個人資料、要求刪除，或撤回過往申請及相關通訊。請電郵至 ${company.contactEmail}，或寄往註冊辦事處並註明「私隱」。請說明所用電郵地址及要求；我們可能索取適度資料以核實身份，除非另有具體需要，否則請勿提供身份證明文件副本。\n\n我們會按適用法定期限處理查閱及更正要求。根據香港《個人資料（私隱）條例》，一般期限為 40 日，並受法例的例外情況及程序規定約束。如未能履行要求，我們會按規定說明原因。刪除要求須考慮保留個別紀錄的合法需要。你亦可就私隱問題向香港個人資料私隱專員公署投訴。其他適用法律賦予且不可排除的權利不受影響。`,
         links: [contactLink, { label: "個人資料私隱專員公署", href: "https://www.pcpd.org.hk/" }],
       },
       {
@@ -318,18 +318,18 @@ export const zhLegal: LegalCopy = {
   },
   terms: {
     heading: "使用條款及細則",
-    lastUpdated: "最後更新：2026 年 12 月 4 日 · 版本 2026-12-04",
-    summary: "適用於瀏覽網站、申請 Beta 及使用 JARVIS AI 個人助理的條款。",
+    lastUpdated: "最後更新：2026 年 12 月 24 日 · 版本 2026-12-24",
+    summary: "適用於瀏覽網站及使用 JARVIS AI 個人助理的條款。",
     sections: [
       {
         id: "agreement",
         title: "1. 本條款及服務提供者",
-        body: `本條款適用於 ${company.legalName} 提供的 JARVIS 網站、Beta 計劃及應用程式。該公司為香港有限公司（公司編號 ${company.companyNumber}；商業登記號碼 ${company.businessRegistrationNumber}），註冊辦事處為 ${company.registeredAddress}。本條款所稱「我們」及「JARVIS AI」均指該公司。\n\n你在申請使用時接受本條款，或在獲呈示本條款後使用服務，即表示同意本條款。你須具備訂立協議的法律能力，並有權連接所用帳戶及處理相關資料；如代表機構行事，須獲該機構授權。私隱政策說明資料處理方式；接受本條款不等於同意無關推廣或所有可能的資料轉移。`,
+        body: `本條款適用於 ${company.legalName} 提供的 JARVIS 網站及應用程式。該公司為香港有限公司（公司編號 ${company.companyNumber}；商業登記號碼 ${company.businessRegistrationNumber}），註冊辦事處為 ${company.registeredAddress}。本條款所稱「我們」及「JARVIS AI」均指該公司。\n\n你在獲呈示本條款後下載 JARVIS、建立帳戶或使用服務，即表示同意本條款。你須具備訂立協議的法律能力，並有權連接所用帳戶及處理相關資料；如代表機構行事，須獲該機構授權。私隱政策說明資料處理方式；接受本條款不等於同意無關推廣或所有可能的資料轉移。`,
       },
       {
         id: "beta",
-        title: "2. Beta 使用資格及供應情況",
-        body: "JARVIS 是目前供 macOS 使用的 AI 個人助理。提交申請不保證獲邀、特定發行日期或任何指定功能。我們按計劃容量及要求審核申請和安排使用。\n\nBeta 功能可能尚未完整、有所修改或停止提供，也可能出現錯誤、中斷、設定遺失或更新不相容。請獨立備份重要工作，並閱讀版本要求。路線圖只反映發展意向，不構成交付功能或支援其他平台的合約承諾。",
+        title: "2. 供應情況及 Beta 功能",
+        body: "JARVIS 是目前供 macOS 使用的 AI 個人助理。\n\nBeta 功能可能尚未完整、有所修改或停止提供，也可能出現錯誤、中斷、設定遺失或更新不相容。請獨立備份重要工作，並閱讀版本要求。路線圖只反映發展意向，不構成交付功能或支援其他平台的合約承諾。",
       },
       {
         id: "licence",
@@ -349,7 +349,7 @@ export const zhLegal: LegalCopy = {
       {
         id: "third-parties-fees",
         title: "6. 第三方服務及費用",
-        body: "已連接帳戶、AI 供應商、語音服務及其他服務的下載，同時受各自條款約束。你可選擇是否連接，並須負責你提供的 API 或雲端帳戶所產生的費用。本機儲存不代表所有請求均離線或免費。\n\nBeta 申請不是訂閱購買，亦不授權扣款。日後任何收費方案均須在購買前列明價格、計費週期、所含功能、續訂、取消及退款條款。測試付款、擬定價格或路線圖標示本身不構成付費權益。你另行明確接受的付費訂單條款適用於該訂單。",
+        body: "已連接帳戶、AI 供應商、語音服務及其他服務的下載，同時受各自條款約束。你可選擇是否連接，並須負責你提供的 API 或雲端帳戶所產生的費用。本機儲存不代表所有請求均離線或免費。\n\n下載 JARVIS 或建立帳戶不是訂閱購買，亦不授權扣款。日後任何收費方案均須在購買前列明價格、計費週期、所含功能、續訂、取消及退款條款。測試付款、擬定價格或路線圖標示本身不構成付費權益。你另行明確接受的付費訂單條款適用於該訂單。",
       },
       {
         id: "subscription",
@@ -369,7 +369,7 @@ export const zhLegal: LegalCopy = {
       {
         id: "ending-access",
         title: "10. 停止或暫停使用",
-        body: "你可隨時停止使用 JARVIS 或撤回 Beta 申請。如要刪除資料，須另行處理已連接服務的授權及本機資料；停止使用或解除安裝本身未必會清除資料。私隱政策說明相關控制。\n\n我們可在處理濫用、安全、法律責任或結束 Beta 計劃的合理需要下限制使用。在可行的情況下，我們會通知你並說明原因。這不限制既有付費訂單或強制適用法律賦予的權利。按性質應持續生效的條款，包括知識產權條款及終止前已產生的權利，在使用結束後仍然有效。",
+        body: "你可隨時停止使用 JARVIS 或撤回過往申請。如要刪除資料，須另行處理已連接服務的授權及本機資料；停止使用或解除安裝本身未必會清除資料。私隱政策說明相關控制。\n\n我們可在處理濫用、安全、法律責任或結束 Beta 計劃的合理需要下限制使用。在可行的情況下，我們會通知你並說明原因。這不限制既有付費訂單或強制適用法律賦予的權利。按性質應持續生效的條款，包括知識產權條款及終止前已產生的權利，在使用結束後仍然有效。",
       },
       {
         id: "responsibility-limits",
@@ -386,13 +386,13 @@ export const zhLegal: LegalCopy = {
   },
   security: {
     heading: "安全及資料控制",
-    lastUpdated: "最後更新：2026 年 12 月 4 日",
+    lastUpdated: "最後更新：2026 年 12 月 24 日",
     summary: "目前提供的保護措施、實際限制，以及安全問題的通報方式。",
     sections: [
       {
         id: "local-data",
         title: "1. 本機紀錄及憑證",
-        body: "JARVIS 將桌面對話及已連接服務的相關資料儲存在本機 SQLite 資料庫，API key 及連接憑證則使用 macOS 鑰匙圈。由 0.5.1 版起，資料庫以 AES-256（SQLCipher）加密，金鑰存於 macOS 鑰匙圈，資料夾只限你的 macOS 帳戶存取。請使用個人 macOS 帳戶、保持裝置更新，並考慮啟用 FileVault 及安全備份。移除應用程式可能留下資料或憑證。\n\n網站 Beta 申請是獨立的伺服器端紀錄。申請使用不會把 Mac 上的信箱或對話上傳至該申請紀錄。",
+        body: "JARVIS 將桌面對話及已連接服務的相關資料儲存在本機 SQLite 資料庫，API key 及連接憑證則使用 macOS 鑰匙圈。由 0.5.1 版起，資料庫以 AES-256（SQLCipher）加密，金鑰存於 macOS 鑰匙圈，資料夾只限你的 macOS 帳戶存取。請使用個人 macOS 帳戶、保持裝置更新，並考慮啟用 FileVault 及安全備份。移除應用程式可能留下資料或憑證。\n\n過往的網站申請是獨立的伺服器端紀錄。這些紀錄不包括 Mac 上的信箱或對話。",
       },
       {
         id: "connections",
@@ -408,7 +408,7 @@ export const zhLegal: LegalCopy = {
       {
         id: "deletion",
         title: "4. 斷開連接與刪除資料",
-        body: "斷開信箱會停止其本機連接，並保留已下載副本。明確刪除信箱帳戶會移除該帳戶的本機郵件及來源記憶，不會刪除 Gmail 原信。群組及記憶有獨立的刪除控制。撤銷 Google 授權不會清除現有本機副本。由 0.5.6 版起，「設定 > 儲存空間 > 刪除此 Mac 上的所有 JARVIS 資料」會撤銷 JARVIS 的 Google 存取權限，刪除其本機資料庫、JARVIS 下載的模型、備份及鑰匙圈項目，然後以全新安裝狀態重新啟動 JARVIS；Ollama 及其中的模型不受影響。解除安裝前可先使用此功能。\n\n如要刪除網站申請，或需要上述功能未涵蓋的本機資料協助，請聯絡我們。處理伺服器端紀錄時，我們可能需要核實身份；我們無法遙距清除你的 Mac。",
+        body: "斷開信箱會停止其本機連接，並保留已下載副本。明確刪除信箱帳戶會移除該帳戶的本機郵件及來源記憶，不會刪除 Gmail 原信。群組及記憶有獨立的刪除控制。撤銷 Google 授權不會清除現有本機副本。由 0.5.6 版起，「設定 > 儲存空間 > 刪除此 Mac 上的所有 JARVIS 資料」會撤銷 JARVIS 的 Google 存取權限，刪除其本機資料庫、JARVIS 下載的模型、備份及鑰匙圈項目，然後以全新安裝狀態重新啟動 JARVIS；Ollama 及其中的模型不受影響。解除安裝前可先使用此功能。\n\n如要刪除過往的網站申請，或需要上述功能未涵蓋的本機資料協助，請聯絡我們。處理伺服器端紀錄時，我們可能需要核實身份；我們無法遙距清除你的 Mac。",
         links: [contactLink],
       },
       {

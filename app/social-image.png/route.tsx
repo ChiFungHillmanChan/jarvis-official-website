@@ -30,7 +30,7 @@ export async function GET() {
 
       <div style={{ display: "flex", marginTop: "auto", paddingTop: 24, alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #263545", fontSize: 18, color: "#9aafc2" }}>
         <span>Your instructions. Your memories. Your workflow.</span>
-        <span style={{ color: "#a2e9ee", fontSize: 16 }}>Beta for macOS</span>
+        <span style={{ color: "#a2e9ee", fontSize: 16 }}>For Apple Silicon Macs</span>
       </div>
     </div>,
     { width: 1200, height: 630 },

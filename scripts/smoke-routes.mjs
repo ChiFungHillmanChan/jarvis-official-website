@@ -11,7 +11,7 @@ const routes = [
   { path: "/", expect: [307] },
   { path: "/en", expect: [200] },
   { path: "/zh-HK", expect: [200] },
-  ...["en", "zh-HK"].flatMap(locale => ["product", "demo", "pricing", "beta"].map(page => ({ path: `/${locale}/${page}`, expect: [200] }))),
+  ...["en", "zh-HK"].flatMap(locale => ["product", "demo", "pricing"].map(page => ({ path: `/${locale}/${page}`, expect: [200] }))),
   { path: "/en/how-it-works", expect: [200] },
   { path: "/zh-HK/how-it-works", expect: [200] },
   { path: "/en/get-started", expect: [200] },
@@ -28,6 +28,12 @@ const routes = [
   { path: "/zh-HK/security", expect: [200] },
   { path: "/en/download", expect: [200] },
   { path: "/zh-HK/download", expect: [200] },
+  // The removed /beta page. Redirects are not followed, so each hop is checked on
+  // its own: the locale prefix first, then the permanent move to the download page.
+  { path: "/beta", expect: [307], redirect: "/en/beta" },
+  { path: "/en/beta", expect: [308], redirect: "/en/download" },
+  { path: "/zh-HK/beta", expect: [308], redirect: "/zh-HK/download" },
+  { path: "/JARVIS-User-Guide-zh-HK.pdf", expect: [308], redirect: "/zh-HK/get-started" },
   { path: "/payment/success?session_id=cs_return_route_test", expect: [307], redirect: "/en/payment/success?session_id=cs_return_route_test" },
   { path: "/payment/cancel", expect: [307], redirect: "/en/payment/cancel" },
   { path: "/en/payment/success", expect: [200] },
@@ -131,7 +137,7 @@ async function main() {
       if (!expect.includes(r.status)) issues.push(`expected HTTP ${expect.join(" or ")}`);
       if (redirect) {
         const target = new URL(r.headers.get("location") || "/", BASE);
-        if (target.pathname + target.search !== redirect) issues.push("incorrect payment callback redirect");
+        if (target.pathname + target.search !== redirect) issues.push(`expected redirect to ${redirect}`);
       }
       if (r.status === 200 && /^\/(en|zh-HK)(\/|$)/.test(path)) {
         const html = await r.text();
@@ -139,7 +145,7 @@ async function main() {
       }
       if (path === "/sitemap.xml" && r.ok) {
         const xml = new JSDOM(await r.text(), { contentType: "text/xml" });
-        if (xml.window.document.querySelectorAll("url").length !== 26) issues.push("sitemap must contain 26 localized URLs");
+        if (xml.window.document.querySelectorAll("url").length !== 24) issues.push("sitemap must contain 24 localized URLs");
         xml.window.close();
       }
       const ok = issues.length === 0;
@@ -151,7 +157,7 @@ async function main() {
       console.error("\nFAILED:", JSON.stringify(failures, null, 2));
       process.exitCode = 1;
     } else {
-      console.log(`\nAll ${routes.length} routes passed, including SEO markup on 26 public pages.`);
+      console.log(`\nAll ${routes.length} routes passed, including SEO markup on 24 public pages.`);
     }
   } finally {
     stop();

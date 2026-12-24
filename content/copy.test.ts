@@ -30,8 +30,8 @@ describe("security copy: actual data boundaries", () => {
       fallback: /cloud providers and fallbacks/i,
       voice: /voice[^.]*own provider settings/i,
       encryption: /encrypted with AES-256 \(SQLCipher\), its key is kept in macOS Keychain/i,
-      separateApplications: /beta applications are separate server-side records/i,
-      noMailboxUpload: /does not upload[^.]*mailbox or conversations/i,
+      separateApplications: /past website applications are separate server-side records/i,
+      noMailboxUpload: /do not contain[^.]*mailbox or conversations/i,
       readOnly: /email workspace[^.]*read-only Gmail/i,
       broaderConnection: /general-assistant connection[^.]*Gmail modification, Calendar and profile/i,
       drafts: /creates Gmail drafts for review/i,
@@ -44,8 +44,8 @@ describe("security copy: actual data boundaries", () => {
       fallback: /雲端供應商及後備路徑/,
       voice: /語音轉錄及朗讀.*各有供應商設定/,
       encryption: /以 AES-256（SQLCipher）加密，金鑰存於 macOS 鑰匙圈/,
-      separateApplications: /Beta 申請是獨立的伺服器端紀錄/,
-      noMailboxUpload: /不會把.*信箱或對話上傳/,
+      separateApplications: /過往的網站申請是獨立的伺服器端紀錄/,
+      noMailboxUpload: /這些紀錄不包括.*信箱或對話/,
       readOnly: /電郵工作區只申請 Gmail 唯讀/,
       broaderConnection: /一般助理的獨立連接.*Gmail 修改、日曆及個人資料/,
       drafts: /建立 Gmail 草稿供你審閱/,
@@ -62,7 +62,7 @@ describe("security copy: actual data boundaries", () => {
     for (const provider of ["OpenAI", "Bedrock"]) expect(text).toContain(provider);
   });
 
-  it.each(locales)("does not turn the beta database into a product cloud workspace ($locale)", (entry) => {
+  it.each(locales)("does not turn past applications into a product cloud workspace ($locale)", (entry) => {
     const text = sectionBody(entry.copy.security, "local-data");
     expect(text).toContain("SQLite");
     expect(text).toMatch(entry.encryption);

@@ -68,6 +68,11 @@ export default async function GetStartedPage({ params }: { params: Promise<{ loc
             </li>
           ))}
         </ol>
+        <p>
+          {copy.google.refused.before}
+          <a href={`mailto:${copy.help.emailLabel}`} className="underline underline-offset-4">{copy.help.emailLabel}</a>
+          {copy.google.refused.after}
+        </p>
         <p>{copy.google.after}</p>
       </section>
 

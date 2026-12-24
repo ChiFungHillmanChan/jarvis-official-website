@@ -19,11 +19,11 @@ export async function Nav() {
         <NavLinks links={links} label={ui.nav.primaryLabel} />
         <div className="hidden items-center gap-4 md:flex">
           <LanguageToggle locale={locale} />
-          <NavCta locale={locale} label={ui.nav.requestAccess} />
+          <NavCta locale={locale} label={ui.nav.downloadCta} />
         </div>
         <MobileMenu
           links={links}
-          requestAccessLabel={ui.nav.requestAccess}
+          downloadCtaLabel={ui.nav.downloadCta}
           openLabel={ui.nav.openMenu}
           closeLabel={ui.nav.closeMenu}
           locale={locale}

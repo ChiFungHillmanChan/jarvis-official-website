@@ -84,3 +84,76 @@
 | 助理本機紀錄 | 產品 `src-tauri/src/ai/tools.rs`（`list_follow_ups`、`list_inbox_triage`、`list_tasks`） | 一般助理請求可包含所需的本機跟進事項及任務清單 |
 
 未處理：第 7 節的 Limited Use 聲明，與一般聊天預設使用 Gemini（免費服務條款可能容許用於改善模型）之間存在張力。此項須在 Google OAuth 驗證準備時決定，本次沒有修改。
+
+## 2026-12-24 更新（私隱政策及條款版本 2026-12-24）
+
+JARVIS 已開放下載使用，網站的申請表格及其伺服器流程於本次移除。法律頁只作令每句在移除後仍然屬實的最小改動，中英文逐句對應。本次沒有新增任何資料收集、用途、接收者、資料轉移或保留期，亦沒有削弱或刪除任何承諾或使用者權利；JARVIS AI、Google 資料、付款及桌面本機資料各節沒有改動。安全頁只載日期，同步改為 2026 年 12 月 24 日。
+
+版本常數由 `lib/waitlist/policy.ts` 移至 `lib/legal/policy.ts`，由 `content/copy.claims.test.ts` 核對法律頁所示版本。本次移除的檔案包括 `app/[locale]/beta/`、`app/api/waitlist/`、`components/sections/waitlist-cta/`、`lib/validation/`、`lib/ratelimit/`、`lib/resend/`、`lib/waitlist/`、`scripts/verify-waitlist.mjs` 及 `docs/BETA_DATABASE.md`；上文各節對這些檔案的引用只屬歷史紀錄，內容可在 git 歷史（`7e4dec3` 或之前）查閱。
+
+### 已核對的資料流程
+
+| 項目 | 程式或配置依據 | 法律頁表達 |
+| --- | --- | --- |
+| 表格已關閉 | `app/api/` 已不存在；`next.config.ts` 把 `/beta` 永久轉址至下載頁 | 私隱政策第 2 節：表格已於 2026 年 12 月 24 日關閉，網站不再接受申請 |
+| 過往申請紀錄 | `infra/waitlist.yaml`（本次沒有改動）：DynamoDB 表位於新加坡 `ap-southeast-1`，啟用時間點還原及刪除保護，沒有自動到期刪除。欄位以移除前的 `lib/waitlist/store.ts` 為準：電郵、選填職務及工作困難、得知途徑、語言、提交時間、狀態、政策與條款版本及確認時間、來源及資料格式版本 | 第 2、3 節改以過往紀錄描述，欄位清單不變；仍註明紀錄不包括 IP 地址或 user-agent，並儲存於新加坡的 Amazon DynamoDB 及設有備份 |
+| 防濫用 | `lib/ratelimit/waitlistLimiter.ts` 已移除，網站不再為表格處理 IP 地址或電郵地址 | 第 3 節該句改為過去式；Vercel 託管網站時處理網絡資料一句不變 |
+| 電郵 | 網站已沒有發送電郵的程式。通知過往申請人 JARVIS 已可供使用屬人手操作，使用 Resend | 第 3 節保留 Resend：確認電郵及內部申請通知改為過去式，另加通知過往申請人一句 |
+| 桌面後端 | 產品 `infra/bin/jarvis.ts`：沒有任何環境傳入 `waitlistTableName`，AI 代理及 `/me` 不讀取此表 | 第 2 節：過往申請紀錄現時用於通知及回覆申請人 |
+| 網站分析 | `app/[locale]/layout.tsx` 的 `<Analytics />`，沒有自訂事件；`i18n/routing.ts` 的 `localeCookie: false` | 第 3 節流量分析一段不變 |
+| 接受條款的方式 | `app/[locale]/download/DownloadClient.tsx`：下載按鈕下方列明下載或使用 JARVIS 即同意使用條款，並確認已閱讀私隱政策，兩者均設連結 | 條款第 1 節：獲呈示條款後下載 JARVIS、建立帳戶或使用服務，即表示同意 |
+
+### 改動的句子
+
+日期及版本：私隱政策由 `2026-12-05` 改為 `2026-12-24`，條款由 `2026-12-04` 改為 `2026-12-24`，安全頁由 2026 年 12 月 4 日改為 2026 年 12 月 24 日。
+
+| 段落 | 原文（節錄） | 新文（節錄） | 原因 |
+| --- | --- | --- | --- |
+| 私隱政策摘要 | 「網站申請」／"website applications" | 「過往的網站申請」／"past website applications" | 表格已關閉，只餘已儲存的申請 |
+| 私隱政策第 1 節，適用範圍 | 「Beta 申請」／"beta applications" | 「過往的網站申請」／"past website applications" | 同上 |
+| 私隱政策第 1 節，資料使用者 | 「為營運網站及 Beta 計劃而收集的個人資料」／"to operate the website and beta programme" | 「為營運網站及 JARVIS 而收集的個人資料，以及過往申請資料」／"to operate the website and JARVIS, and for past applications" | 已沒有 Beta 計劃。第 7 節所述的帳戶、用量及付款紀錄同樣由我們收集，責任範圍沒有縮小 |
+| 私隱政策第 2 節，標題 | 「Beta 申請及聯絡資料」／"Beta applications and contact requests" | 「過往申請及聯絡資料」／"Past applications and contact requests" | 表格已關閉，只餘已儲存的申請 |
+| 私隱政策第 2 節，收集內容 | 「提交申請時，我們收集你的…」／"When you apply, we collect your…" | 「網站的申請表格已於 2026 年 12 月 24 日關閉，網站不再接受申請。表格關閉前收到的每項申請，均記錄申請人的…」／"The website’s application form closed on 24 December 2026, and the website no longer accepts applications. Each application we received before the form closed records the applicant’s…" | 不再有人可以提交申請；欄位清單不變 |
+| 私隱政策第 2 節，用途 | 「審核申請、安排邀請、避免重複申請及聯絡你參與測試」／"review applications, manage invitations, prevent duplicate applications and contact you about participation" | 「現時用這些紀錄通知申請人 JARVIS 已可供使用及回覆申請人，並只按第 10 節所述保留」／"We now use these records to tell applicants that JARVIS is available and to answer them, and keep them only as section 10 describes" | 審核、邀請及防止重複申請已不再進行。通知申請人屬原有申請目的，並非新用途 |
+| 私隱政策第 2 節，必填資料 | 「是處理網上申請所需的資料」／"are necessary to process an online application" | 「是當時提交申請所需的資料」／"were necessary to apply" | 改為過去式 |
+| 私隱政策第 2 節，推廣 | 「申請不會自動訂閱一般推廣」／"Applying does not subscribe you to general marketing" | 「過往申請不會自動訂閱一般推廣」／"A past application does not subscribe you to general marketing" | 承諾不變，只改為針對已儲存的申請 |
+| 私隱政策第 2 節，訊息範圍 | 「只會就你申請的計劃發送申請、邀請及必要的 Beta 服務訊息」／"Application, invitation and necessary beta service messages are limited to the programme you requested" | 「就申請發出的訊息，只限於通知你 JARVIS 已可供使用及回覆你」／"Messages about an application are limited to telling you that JARVIS is available and answering you" | 已沒有邀請或 Beta 服務訊息，範圍只收窄，沒有擴大。撤回申請、停止訊息及另行選擇推廣三句不變 |
+| 私隱政策第 3 節，防濫用 | 「表格暫時使用 IP 地址和電郵地址限制濫用；Beta 申請紀錄不包括你的 IP 地址…」／"The form uses your IP address and email address temporarily…; the beta application record does not include your IP address…" | 「申請表格在開放期間曾暫時使用申請人的 IP 地址和電郵地址限制濫用；過往申請紀錄不包括 IP 地址…」／"While it was open, the application form used applicants’ IP addresses and email addresses temporarily…; past application records do not include an IP address…" | 網站不再為表格處理這些資料；紀錄不含 IP 地址或 user-agent 的說明保留 |
+| 私隱政策第 3 節，儲存位置 | 「申請紀錄…會儲存在…」／"Beta application records… are stored…" | 「這些紀錄…儲存在…」／"These records… are stored…" | 位置及備份不變 |
+| 私隱政策第 3 節，確認及通知電郵 | 「如啟用申請電郵通知，Resend 會處理…；通知亦會送達公司信箱」／"Where application email notifications are enabled, Resend processes…; those notifications also reach our company mailbox" | 「表格開放期間，如已啟用申請電郵通知，Resend 曾處理…；通知亦曾送達公司信箱」／"Where application email notifications were enabled while the form was open, Resend processed…; those notifications also reached our company mailbox" | 網站不再發送這些電郵；保留過去式，讓過往申請人知道其資料曾由誰處理 |
+| 私隱政策第 3 節，資料庫 | 「成功提交的申請仍會儲存在資料庫」／"A successful application is saved in the database…" | 「成功提交的申請仍已儲存在資料庫」／"A successful application was saved in the database…" | 改為過去式 |
+| 私隱政策第 3 節，新增一句 | 沒有 | 「如我們以電郵通知過往申請人 JARVIS 已可供使用，Resend 會處理其電郵地址及訊息內容，以發送該電郵。」／"If we email past applicants to tell them that JARVIS is available, Resend processes their email addresses and the message content to deliver that email." | Resend 仍是聯絡過往申請人的電郵服務；屬原有目的及原有接收者 |
+| 私隱政策第 3 節，新增一句 | 沒有 | 「我們於 2026 年 12 月通知申請人可下載 JARVIS 的電郵，亦經由 Resend 傳送。」／"Resend also delivered the emails we sent to applicants in December 2026 to tell them that they could download JARVIS." | 2026 年 12 月 4 日通知 26 名申請人可下載的電郵確實經 Resend 發出，舊版只提及確認電郵及內部通知；屬事實補充，接收者不變 |
+| 私隱政策第 9 節 | 「負責申請或支援」／"managing applications or support" | 「負責過往申請或支援」／"managing past applications or support" | 表格已關閉，只餘已儲存的申請；接收者不變 |
+| 私隱政策第 10 節，保留條件 | 「保留網站申請及相關往來資料」／"We retain website applications and related correspondence…" | 「保留過往的網站申請及相關往來資料」／"We retain past website applications and related correspondence…" | 只加上「過往」，保留條件一字不改 |
+| 私隱政策第 10 節，新增一句 | 沒有 | 「就過往申請而言，處理申請或參與安排現指通知你 JARVIS 已可供使用及回覆你。」／"For a past application, managing your request or participation now means telling you that JARVIS is available and answering you." | 說明原有保留條件在表格關閉後的實際含義。保留期沒有縮短或延長；「解決未完事項或履行法律責任」及其後各句不變 |
+| 私隱政策第 11 節 | 「撤回 Beta 申請及相關通訊」／"withdraw your beta application and related communications" | 「撤回過往申請及相關通訊」／"withdraw a past application and related communications" | 權利不變 |
+| 條款摘要 | 「瀏覽網站、申請 Beta 及使用…」／"using the website, applying to the beta and using JARVIS…" | 「瀏覽網站及使用…」／"using the website and using JARVIS…" | 已不能申請 |
+| 條款第 1 節，適用範圍 | 「JARVIS 網站、Beta 計劃及應用程式」／"the JARVIS website, beta programme and JARVIS application" | 「JARVIS 網站及應用程式」／"the JARVIS website and JARVIS application" | 已沒有須申請及審批的 Beta 計劃 |
+| 條款第 1 節，接受方式 | 「你在申請使用時接受本條款，或在獲呈示本條款後使用服務」／"By accepting these terms when applying for access or using the service after being presented with them" | 「你在獲呈示本條款後下載 JARVIS、建立帳戶或使用服務」／"By downloading JARVIS, creating an account or using the service after being presented with these terms" | 表格是以往唯一接受條款的位置；現改為在下載頁呈示 |
+| 條款第 2 節，標題 | 「Beta 使用資格及供應情況」／"Beta access and availability" | 「供應情況及 Beta 功能」／"Availability and beta features" | 已沒有使用資格審批 |
+| 條款第 2 節，刪除兩句 | 「提交申請不保證獲邀、特定發行日期或任何指定功能。我們按計劃容量及要求審核申請和安排使用。」／"Submitting an application does not guarantee an invitation, a release date or access to a particular feature. We review requests and make access available according to the programme’s capacity and requirements." | 刪除 | 已沒有申請、邀請或審批。同節有關 Beta 功能及路線圖的免責聲明不變 |
+| 條款第 6 節 | 「Beta 申請不是訂閱購買，亦不授權扣款」／"Applying for beta access does not purchase a subscription or authorise a charge" | 「下載 JARVIS 或建立帳戶不是訂閱購買，亦不授權扣款」／"Downloading JARVIS or creating an account does not purchase a subscription or authorise a charge" | 保證不變，對象改為現時的開始使用方式 |
+| 條款第 10 節 | 「撤回 Beta 申請」／"withdraw a beta application" | 「撤回過往申請」／"withdraw a past application" | 權利不變 |
+| 安全頁第 1 節 | 「網站 Beta 申請是獨立的伺服器端紀錄。申請使用不會把 Mac 上的信箱或對話上傳至該申請紀錄。」／"Website beta applications are separate server-side records. Applying for access does not upload your Mac’s mailbox or conversations to that application record." | 「過往的網站申請是獨立的伺服器端紀錄。這些紀錄不包括 Mac 上的信箱或對話。」／"Past website applications are separate server-side records. They do not contain your Mac’s mailbox or conversations." | 改為描述已儲存紀錄的內容 |
+| 安全頁第 4 節 | 「如要刪除網站申請」／"For website application deletion" | 「如要刪除過往的網站申請」／"For deletion of a past website application" | 用詞與第 1 節一致；聯絡方式不變 |
+
+### 保留 Beta 字眼的句子
+
+法律頁只在限制責任或說明軟件仍屬早期階段的句子保留 Beta 字眼，本次沒有改動這些句子：
+
+- 條款第 2 節「Beta 功能可能尚未完整、有所修改或停止提供」、第 10 節「結束 Beta 計劃」、第 11 節「網站及 Beta 軟件按可供使用的狀態提供」。
+- 安全頁第 5 節「JARVIS 仍在 Beta 階段」。
+- 私隱政策第 6 節兩處「較早的測試版本」（英文為 "Earlier beta versions"）描述舊版本的實際行為，與申請表格無關。
+
+### 尚待營運跟進
+
+1. **資料保留執行。** 申請資料表沒有自動到期刪除。按私隱政策第 10 節，通知及回覆申請人完成，而且沒有未完事項或法律責任需要保留後，須刪除或去識別化紀錄，並把時間點還原備份納入刪除處理；還原備份時應重新套用已完成的刪除要求。資料表設有刪除保護，`infra/waitlist.yaml` 的 Vercel role 只有 `dynamodb:PutItem` 權限，刪除須由管理者以其他身份執行。
+2. **通知過往申請人。** 以 Resend 發出，內容只限於告知 JARVIS 已可供使用及回覆查詢，不可用作一般推廣。
+3. **關閉日期。** 法律頁寫明表格於 2026 年 12 月 24 日關閉。如實際上線日期不同，須同步更改該日期、「最後更新」日期及版本。
+4. **接受條款的紀錄。** 表格以往會儲存申請人接受的條款及政策版本。現時下載或建立帳戶不會產生逐人的接受紀錄。桌面 App 內沒有顯示或連結網站的使用條款及私隱政策；App 的「已同意的資料條款」只記錄 AI 供應商的資料條款。如日後需要可證明的接受紀錄，須在產品內處理。
+
+### 本輪檢查
+
+- `npx vitest run content/copy.claims.test.ts content/copy.test.ts`：2 個測試檔、76 項測試全部通過。測試改為核對上表的新句子，並新增一項測試，確保法律頁不再把申請表格描述為仍然開放，以及條款第 1 節的接受方式。
+- 整合後的完整檢查（先清除移除表格前產生的 `.next/`，再重新建置）：`npm run typecheck` 及 `npm run lint` 沒有錯誤；`npm test` 28 個測試檔、239 項測試全部通過；`npm run build` 成功；`npm run test:smoke` 38 條路由全部通過，包括 `/beta` 的轉址及 sitemap 的 24 個網址。

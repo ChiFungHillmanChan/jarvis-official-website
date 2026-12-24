@@ -11,13 +11,13 @@ import { stripLocalePrefix } from "@/lib/i18n/stripLocalePrefix";
 
 export function MobileMenu({
   links,
-  requestAccessLabel,
+  downloadCtaLabel,
   openLabel,
   closeLabel,
   locale,
 }: {
   links: readonly NavLink[];
-  requestAccessLabel: string;
+  downloadCtaLabel: string;
   openLabel: string;
   closeLabel: string;
   locale: string;
@@ -150,7 +150,7 @@ export function MobileMenu({
               variant="primary"
               className="w-full"
             >
-              {requestAccessLabel}
+              {downloadCtaLabel}
             </Button>
           </div>
         </nav>

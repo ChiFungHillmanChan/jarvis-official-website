@@ -22,6 +22,8 @@ const locales = [
     automations: "Automations",
     mailboxes: "Additional Google mailboxes",
     freeGoogle: "Gmail and Google Calendar on one Google account",
+    // The credit a new account starts with: no amount, and "currently", because it is not promised.
+    startingCredit: "JARVIS AI, currently with free starting credit for a new account (valid for 30 days), then top-ups; or your own AI API keys",
     topUps: "HK$50, HK$100 or HK$200",
     validity: "valid for 12 months from purchase",
     version: "JARVIS 1.0.1 or later",
@@ -36,6 +38,7 @@ const locales = [
     automations: "自動排程",
     mailboxes: "加入其他 Google 郵箱",
     freeGoogle: "一個 Google 帳戶的 Gmail 及 Google 日曆",
+    startingCredit: "JARVIS AI：新帳戶目前可獲免費起始額度（有效期 30 日），其後可增值；亦可使用自己的 AI API 密鑰",
     topUps: "HK$50、HK$100 或 HK$200",
     validity: "由購買日起計 12 個月內有效",
     version: "JARVIS 1.0.1 或以上版本",
@@ -50,7 +53,7 @@ describe("pricing page", () => {
   it.each(locales)("states the Free and Pro plans as decided ($locale)", async (entry) => {
     const markup = await render(entry.locale);
     expect(markup).toMatch(entry.pro);
-    for (const claim of [entry.included, entry.noRollover, entry.billing, entry.integrations, entry.automations, entry.mailboxes, entry.freeGoogle, entry.topUps, entry.validity, entry.version]) {
+    for (const claim of [entry.included, entry.noRollover, entry.billing, entry.integrations, entry.automations, entry.mailboxes, entry.freeGoogle, entry.startingCredit, entry.topUps, entry.validity, entry.version]) {
       expect(markup).toContain(claim);
     }
     expect(markup).toContain("HK$0");
