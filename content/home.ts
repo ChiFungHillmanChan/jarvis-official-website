@@ -5,9 +5,9 @@ export const enHome = {
     label: "Your personal AI assistant",
     title: "Less busywork.\nMore room to think.",
     sub: "Bring your email, plans and everyday tasks into focus. JARVIS helps you find the context, prepare the next step and keep work moving.",
-    primaryCta: "Request beta access",
+    primaryCta: "Download for Mac",
     secondaryCta: "Explore the demo",
-    availability: "Currently available as a private beta for macOS.",
+    availability: "Free to download for Apple Silicon Macs.",
   },
   product: {
     title: "An assistant that knows\nwhat matters to you.",
@@ -103,7 +103,7 @@ export const enHome = {
       {
         question: "What is JARVIS?",
         answer:
-          "JARVIS is a personal AI assistant for everyday work, currently available as a macOS beta. Bring your Gmail into one workspace (several accounts with Pro), group related emails, add your own instructions and ask the AI you choose for analysis with source references. The current version is a private beta.",
+          "JARVIS is a personal AI assistant for everyday work, available for macOS. Bring your Gmail into one workspace (several accounts with Pro), group related emails, add your own instructions and ask the AI you choose for analysis with source references.",
       },
       {
         question: "Who is it for?",
@@ -113,7 +113,7 @@ export const enHome = {
       {
         question: "Which Macs are supported?",
         answer:
-          "The current beta requires macOS 12 or later and an Apple Silicon Mac, such as an M1, M2, M3 or later model. Intel Macs, Windows and Linux are not supported by the current release.",
+          "JARVIS requires macOS 12 or later and an Apple Silicon Mac, such as an M1, M2, M3 or later model. Intel Macs, Windows and Linux are not supported by the current release.",
       },
       {
         question: "Do I need my own AI API key?",
@@ -136,9 +136,9 @@ export const enHome = {
           "The email workspace is read-only: group analysis cannot send emails or change your calendar. The separate general assistant can create Gmail drafts for you to review and send, and can create or change calendar events when requested. It asks you to allow each memory it saves, email it archives, event it deletes and follow-up it changes.",
       },
       {
-        question: "How do I join the beta, and what does it cost?",
+        question: "How do I get JARVIS, and what does it cost?",
         answer:
-          "Request beta access using our application form. We’ll contact you as onboarding places become available. JARVIS is free to download. Pro is a monthly plan that you upgrade to inside the app; the Pricing page lists what each plan includes. If you use your own API key, that provider’s usage charges are separate.",
+          "Download JARVIS from the Download page; there is no waiting list. JARVIS is free to download. Pro is a monthly plan that you upgrade to inside the app; the Pricing page lists what each plan includes. If you use your own API key, that provider’s usage charges are separate.",
       },
     ],
   },
@@ -158,9 +158,9 @@ export const zhHome: DeepWiden<typeof enHome> = {
     label: "你的個人 AI 助理",
     title: "少一點瑣事，\n多一點專注。",
     sub: "讓電郵、計劃和日常待辦更有條理。JARVIS 幫你掌握背景、準備下一步，讓工作繼續向前。",
-    primaryCta: "申請 Beta 試用",
+    primaryCta: "下載 Mac 版本",
     secondaryCta: "觀看完整示範",
-    availability: "目前提供 macOS 私人 Beta 版本。",
+    availability: "可免費下載，適用於 Apple Silicon Mac。",
   },
   product: {
     title: "一位了解你重點的\n個人助理。",
@@ -253,7 +253,7 @@ export const zhHome: DeepWiden<typeof enHome> = {
       {
         question: "JARVIS 是甚麼？",
         answer:
-          "JARVIS 是協助日常工作的個人 AI 助理，目前提供 macOS Beta 版本，可集中 Gmail（Pro 可連接多個帳戶）、將相關郵件分組、加入個人指示，再讓你選擇的 AI 產生附來源引用的分析。目前版本正進行私人 Beta 測試。",
+          "JARVIS 是協助日常工作的個人 AI 助理，目前提供 macOS 版本，可集中 Gmail（Pro 可連接多個帳戶）、將相關郵件分組、加入個人指示，再讓你選擇的 AI 產生附來源引用的分析。",
       },
       {
         question: "JARVIS 適合誰使用？",
@@ -263,7 +263,7 @@ export const zhHome: DeepWiden<typeof enHome> = {
       {
         question: "支援哪些 Mac？",
         answer:
-          "目前的 Beta 版本需要 macOS 12 或以上，以及配備 Apple Silicon 晶片的 Mac，例如 M1、M2、M3 或更新的型號。目前版本不支援 Intel Mac、Windows 或 Linux。",
+          "JARVIS 需要 macOS 12 或以上，以及配備 Apple Silicon 晶片的 Mac，例如 M1、M2、M3 或更新的型號。目前版本不支援 Intel Mac、Windows 或 Linux。",
       },
       {
         question: "我需要自己的 AI API 金鑰嗎？",
@@ -286,9 +286,9 @@ export const zhHome: DeepWiden<typeof enHome> = {
           "電郵工作區屬唯讀：群組分析不能寄信或更改行事曆。獨立的一般助理可以建立 Gmail 草稿，由你檢閱及傳送，亦可按要求新增或更改行事曆活動。一般助理每次儲存記憶、封存郵件、刪除活動或更改跟進事項前，都會先請你批准。",
       },
       {
-        question: "如何加入 Beta？費用是多少？",
+        question: "如何取得 JARVIS？費用是多少？",
         answer:
-          "請使用 Beta 申請表登記試用。我們會在有名額時聯絡你安排入門。JARVIS 可免費下載。Pro 為按月收費的方案，可在 App 內升級；各方案包括的功能列於價格頁。如使用自己的 API 密鑰，該供應商的用量費用另計。",
+          "在下載頁下載 JARVIS 即可，無須申請或輪候。JARVIS 可免費下載。Pro 為按月收費的方案，可在 App 內升級；各方案包括的功能列於價格頁。如使用自己的 API 密鑰，該供應商的用量費用另計。",
       },
     ],
   },

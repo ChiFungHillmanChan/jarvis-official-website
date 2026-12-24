@@ -3,7 +3,7 @@ import { localePath } from "@/lib/i18n/localePath";
 
 export function NavCta({ locale, label }: { locale: string; label: string }) {
   return (
-    <Button href={localePath(locale, "/beta")} variant="primary">
+    <Button href={localePath(locale, "/download")} variant="primary">
       {label}
     </Button>
   );
